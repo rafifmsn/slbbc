@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Budi, maskot bintang ungu SLB B-C Sumber Budi">
+  <path d="M 100.00 12.00 C 123.96 12.00 117.44 33.86 133.00 42.84 C 148.56 51.83 164.23 35.25 176.21 56.00 C 188.19 76.75 166.00 82.03 166.00 100.00 C 166.00 117.97 188.19 123.25 176.21 144.00 C 164.23 164.75 148.56 148.17 133.00 157.16 C 117.44 166.14 123.96 188.00 100.00 188.00 C 76.04 188.00 82.56 166.14 67.00 157.16 C 51.44 148.17 35.77 164.75 23.79 144.00 C 11.81 123.25 34.00 117.97 34.00 100.00 C 34.00 82.03 11.81 76.75 23.79 56.00 C 35.77 35.25 51.44 51.83 67.00 42.84 C 82.56 33.86 76.04 12.00 100.00 12.00 Z" fill="#835DFF"/>
+  <ellipse cx="63" cy="112" rx="9" ry="5.5" fill="#A58BFF" opacity="0.7"/>
+  <ellipse cx="137" cy="112" rx="9" ry="5.5" fill="#A58BFF" opacity="0.7"/>
+  <circle cx="81" cy="95" r="16.5" fill="#FFFFFF"/>
+  <circle cx="119" cy="95" r="16.5" fill="#FFFFFF"/>
+  <circle cx="85.5" cy="93.5" r="8.5" fill="#18181B"/>
+  <circle cx="123.5" cy="93.5" r="8.5" fill="#18181B"/>
+  <circle cx="88.5" cy="90" r="2.8" fill="#FFFFFF"/>
+  <circle cx="126.5" cy="90" r="2.8" fill="#FFFFFF"/>
+  <path d="M 91 112 Q 100 121 109 112" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

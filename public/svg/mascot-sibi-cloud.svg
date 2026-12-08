@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Caca, maskot awan komunikasi biru SLB B-C Sumber Budi">
+  <path d="M 54 156 C 28 156 14 139 14 116 C 14 98 25 84 41 79 C 42 52 64 32 92 32 C 115 32 135 46 142 66 C 146 64 151 63 156 63 C 175 63 188 78 188 97 C 188 103 186 109 183 114 C 186 120 187 126 186 133 C 183 148 170 156 153 156 L 74 156 C 63 167 48 173 36 172 C 44 166 49 161 54 156 Z" fill="#0092E1"/>
+  <g stroke="#18181B" stroke-width="3.6" stroke-linecap="round">
+    <line x1="62" y1="86" x2="55" y2="80"/>
+    <line x1="59" y1="95" x2="51" y2="94"/>
+    <line x1="138" y1="86" x2="145" y2="80"/>
+    <line x1="141" y1="95" x2="149" y2="94"/>
+  </g>
+  <ellipse cx="81" cy="98" rx="15" ry="17" fill="#FFFFFF"/>
+  <ellipse cx="119" cy="98" rx="15" ry="17" fill="#FFFFFF"/>
+  <circle cx="81" cy="100" r="8.2" fill="#18181B"/>
+  <circle cx="119" cy="100" r="8.2" fill="#18181B"/>
+  <circle cx="84" cy="96.5" r="2.7" fill="#FFFFFF"/>
+  <circle cx="122" cy="96.5" r="2.7" fill="#FFFFFF"/>
+  <path d="M 90 118 C 93 128 107 128 110 118 Z" fill="#18181B"/>
+  <path d="M 94 123 C 97 126 103 126 106 123 C 103 121 97 121 94 123 Z" fill="#FF6A95"/>
+</svg>

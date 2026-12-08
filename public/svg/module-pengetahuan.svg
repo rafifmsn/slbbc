@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" role="img" aria-label="Ilustrasi Modul Pengetahuan Umum">
+  <rect x="10" y="10" width="140" height="100" rx="24" fill="#FFF7ED"/>
+  <circle cx="76" cy="58" r="28" fill="#3B82F6"/>
+  <path d="M62 46 C68 42 75 45 77 52 C79 58 72 62 74 68 C76 73 84 74 87 68 C90 62 96 59 99 63 C96 76 87 86 76 86 C61 86 48 73 48 58 C48 53 54 49 62 46 Z" fill="#00B142"/>
+  <circle cx="76" cy="58" r="28" stroke="#1E1B4B" stroke-width="3.5"/>
+  <circle cx="104" cy="72" r="14" fill="#FFFFFF" stroke="#FF6A1B" stroke-width="4"/>
+  <line x1="114" y1="82" x2="125" y2="93" stroke="#FF6A1B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="42" cy="32" r="7" fill="#FFC815"/>
+</svg>

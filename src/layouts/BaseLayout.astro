@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import { SCHOOL } from '../data/school';
+
+interface Props {
+  title: string;
+  description?: string;
+  currentPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = 'SLB B-C Sumber Budi (NPSN 20103058), Akreditasi A, Sekolah Swasta Gratis DKI Jakarta untuk siswa Tunarungu (B) dan Tunagrahita (C) di Jakarta Selatan.',
+  currentPath = '/',
+  ogImage = '/og-image.jpg',
+  ogImageAlt = 'Siswa dan guru SLB B-C Sumber Budi berfoto bersama di halaman sekolah',
+  ogType = 'website',
+  noindex = false,
+} = Astro.props;
+
+const siteBase = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+const ogImageUrl = new URL(ogImage, siteBase).href;
+
+const schoolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: SCHOOL.name,
+  alternateName: SCHOOL.officialName,
+  url: new URL('/', siteBase).href,
+  logo: new URL('/svg/logo-sumber-budi.svg', siteBase).href,
+  image: new URL('/og-image.jpg', siteBase).href,
+  telephone: SCHOOL.phoneOffice,
+  email: SCHOOL.email,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'NPSN',
+    value: SCHOOL.npsn,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jl. Inpres III No. 15, RT 14/RW 02, Kel. Petukangan Selatan, Kec. Pesanggrahan',
+    addressLocality: 'Jakarta Selatan',
+    addressRegion: 'DKI Jakarta',
+    addressCountry: 'ID',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SCHOOL.coordinates.lat,
+    longitude: SCHOOL.coordinates.lng,
+  },
+  hasMap: SCHOOL.mapsUrl,
+};
+---
+
+<!doctype html>
+<html lang="id" data-font-scale="normal" data-high-contrast="false" data-reduced-motion="false" data-tv-mode="false">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <meta name="theme-color" content="#FDF8EC" />
+    <link rel="icon" type="image/svg+xml" href="/svg/logo-sumber-budi.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content={SCHOOL.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schoolSchema)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try {
+        var raw = localStorage.getItem('slbbc_a11y_prefs_v1');
+        if (raw) {
+          var p = JSON.parse(raw);
+          var r = document.documentElement;
+          if (p.fontScale === 'normal' || p.fontScale === 'large' || p.fontScale === 'xlarge') {
+            r.dataset.fontScale = p.fontScale;
+          }
+          r.dataset.highContrast = String(Boolean(p.highContrast));
+          r.dataset.reducedMotion = String(Boolean(p.reducedMotion));
+          r.dataset.tvMode = String(Boolean(p.tvMode));
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="min-h-screen bg-cream text-ink antialiased selection:bg-brand-purple selection:text-white">
+    <a
+      href="#konten-utama"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-ink focus:px-4 focus:py-2 focus:font-bold focus:text-white"
+    >
+      Langsung ke konten utama
+    </a>
+
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <defs>
+        <clipPath id="sumber-budi-scallop-clip" clipPathUnits="objectBoundingBox">
+          <path
+            transform="scale(0.0033333)"
+            d="M 150.00 10.00 C 170.16 10.00 164.61 27.61 181.58 32.16 C 198.54 36.70 202.54 18.68 220.00 28.76 C 237.46 38.84 223.85 51.31 236.27 63.73 C 248.69 76.15 261.16 62.54 271.24 80.00 C 281.32 97.46 263.30 101.46 267.84 118.42 C 272.39 135.39 290.00 129.84 290.00 150.00 C 290.00 170.16 272.39 164.61 267.84 181.58 C 263.30 198.54 281.32 202.54 271.24 220.00 C 261.16 237.46 248.69 223.85 236.27 236.27 C 223.85 248.69 237.46 261.16 220.00 271.24 C 202.54 281.32 198.54 263.30 181.58 267.84 C 164.61 272.39 170.16 290.00 150.00 290.00 C 129.84 290.00 135.39 272.39 118.42 267.84 C 101.46 263.30 97.46 281.32 80.00 271.24 C 62.54 261.16 76.15 248.69 63.73 236.27 C 51.31 223.85 38.84 237.46 28.76 220.00 C 18.68 202.54 36.70 198.54 32.16 181.58 C 27.61 164.61 10.00 170.16 10.00 150.00 C 10.00 129.84 27.61 135.39 32.16 118.42 C 36.70 101.46 18.68 97.46 28.76 80.00 C 38.84 62.54 51.31 76.15 63.73 63.73 C 76.15 51.31 62.54 38.84 80.00 28.76 C 97.46 18.68 101.46 36.70 118.42 32.16 C 135.39 27.61 129.84 10.00 150.00 10.00 Z"
+          />
+        </clipPath>
+      </defs>
+    </svg>
+
+    <Navbar currentPath={currentPath} />
+
+    <main id="konten-utama">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

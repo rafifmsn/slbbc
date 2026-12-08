@@ -1,0 +1,19 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.astro/
+.wrangler/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

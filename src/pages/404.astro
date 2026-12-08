@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) | SLB B-C Sumber Budi"
+  description="Halaman yang Anda cari tidak ditemukan. Kembali ke beranda SLB B-C Sumber Budi atau buka informasi SPMB Gratis DKI Jakarta."
+  currentPath="/404"
+  noindex
+>
+  <section class="px-4 py-20 sm:px-6 lg:py-28">
+    <div class="hc-card mx-auto max-w-2xl rounded-[2.25rem] border-2 border-ink/10 bg-white px-6 py-12 text-center sm:px-12 sm:py-16">
+      <div class="flex items-center justify-center gap-2 font-display text-8xl font-extrabold leading-none text-ink sm:text-9xl" aria-label="404">
+        <span>4</span>
+        <img
+          src="/svg/mascot-404-zero.svg"
+          alt="0"
+          width="112"
+          height="112"
+          class="h-24 w-24 sm:h-28 sm:w-28"
+        />
+        <span>4</span>
+      </div>
+
+      <h1 class="mt-6 font-display text-2xl font-extrabold text-ink sm:text-3xl">
+        Ups, halaman yang dicari belum ada
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-ink-muted">
+        Mungkin tautannya sudah pindah atau salah ketik. Yuk kembali ke beranda SLB B-C Sumber Budi atau langsung latihan di Hub Literasi.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="/" class="btn-tactile btn-tactile-primary px-6 py-3 text-base">
+          <span>Kembali ke Beranda</span>
+        </a>
+        <a href="/spmb" class="btn-tactile btn-tactile-ghost px-6 py-3 text-base">
+          <span>Info SPMB Gratis</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

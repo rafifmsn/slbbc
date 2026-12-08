@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FDF8EC;
+  --color-cream-dark: #F3EBD6;
+  --color-ink: #18181B;
+  --color-ink-muted: #52525B;
+
+  --color-brand-purple: #835DFF;
+  --color-brand-purple-dark: #5D35D9;
+  --color-brand-blue: #0092E1;
+  --color-brand-blue-dark: #006AA6;
+  --color-brand-green: #00B142;
+  --color-brand-green-dark: #007F2F;
+  --color-brand-orange: #FF6A1B;
+  --color-brand-orange-dark: #CC4A06;
+  --color-brand-red: #E00700;
+  --color-brand-red-dark: #A60500;
+  --color-brand-yellow: #FFC815;
+  --color-brand-yellow-dark: #D19B00;
+  --color-brand-lime: #A6E820;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html[data-font-scale="large"] {
+    font-size: 18px;
+  }
+
+  html[data-font-scale="xlarge"] {
+    font-size: 21px;
+  }
+
+  html[data-tv-mode="true"] {
+    font-size: 24px;
+  }
+
+  html[data-tv-mode="true"] .tv-hide {
+    display: none !important;
+  }
+
+  html[data-reduced-motion="true"],
+  html[data-reduced-motion="true"] * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html[data-high-contrast="true"] {
+    --color-cream: #FFFFFF;
+    --color-cream-dark: #F4F4F5;
+    --color-ink: #000000;
+    --color-ink-muted: #18181B;
+  }
+
+  html[data-high-contrast="true"] body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  html[data-high-contrast="true"] .hc-card {
+    border: 3px solid #000000 !important;
+    box-shadow: none !important;
+  }
+
+  html[data-high-contrast="true"] .btn-tactile {
+    border: 3px solid #000000 !important;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border-radius: 1rem;
+  border-width: 2px;
+  border-style: solid;
+  border-bottom-width: 5px;
+  transition: transform 90ms ease, border-bottom-width 90ms ease, background-color 120ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn-tactile:focus-visible {
+  outline: 3px solid #18181B;
+  outline-offset: 3px;
+}
+
+.btn-tactile:not(:disabled):active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.btn-tactile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-tactile-primary {
+  background-color: #6B42F5;
+  border-color: #4A24C9;
+  color: #FFFFFF;
+}
+
+.btn-tactile-primary:not(:disabled):hover {
+  background-color: #5D35D9;
+}
+
+.btn-tactile-secondary {
+  background-color: #0077BA;
+  border-color: #005382;
+  color: #FFFFFF;
+}
+
+.btn-tactile-secondary:not(:disabled):hover {
+  background-color: #0066A1;
+}
+
+.btn-tactile-success {
+  background-color: #008A33;
+  border-color: #006123;
+  color: #FFFFFF;
+}
+
+.btn-tactile-success:not(:disabled):hover {
+  background-color: #00782C;
+}
+
+.btn-tactile-warning {
+  background-color: #FFC815;
+  border-color: #C79200;
+  color: #18181B;
+}
+
+.btn-tactile-warning:not(:disabled):hover {
+  background-color: #F2BC0C;
+}
+
+.btn-tactile-danger {
+  background-color: #CC0600;
+  border-color: #8F0400;
+  color: #FFFFFF;
+}
+
+.btn-tactile-danger:not(:disabled):hover {
+  background-color: #B30500;
+}
+
+.btn-tactile-ghost {
+  background-color: #FFFFFF;
+  border-color: #D4CBB3;
+  color: #18181B;
+}
+
+.btn-tactile-ghost:not(:disabled):hover {
+  background-color: #FDF8EC;
+}
+
+.scallop-mask {
+  clip-path: url(#sumber-budi-scallop-clip);
+}

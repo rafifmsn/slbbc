@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" role="img" aria-label="Ilustrasi tangan menyapa bahasa isyarat SIBI">
+  <path d="M 38 66 C 58 24 128 16 168 48 C 208 80 206 146 166 180 C 126 214 54 202 30 156 C 14 124 22 96 38 66 Z" fill="#E8F6FF"/>
+  <g stroke="#0092E1" stroke-width="6" stroke-linecap="round">
+    <path d="M 38 68 C 44 54 54 44 68 38"/>
+    <path d="M 28 84 C 31 74 36 66 44 60"/>
+    <path d="M 164 46 C 176 54 185 66 190 80"/>
+  </g>
+  <g transform="rotate(-10 110 115)">
+    <path d="M 74 114 L 74 74 C 74 66 86 66 86 74 L 86 102 L 90 102 L 90 58 C 90 50 103 50 103 58 L 103 100 L 107 100 L 107 54 C 107 46 120 46 120 54 L 120 102 L 124 102 L 124 68 C 124 60 137 60 137 68 L 137 120 L 146 104 C 151 96 163 102 158 111 L 142 146 C 134 162 120 172 103 172 C 84 172 72 158 72 138 Z" fill="#FF6A1B"/>
+    <path d="M 88 136 Q 106 148 122 132" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  </g>
+  <circle cx="176" cy="156" r="10" fill="#FFC815"/>
+  <circle cx="52" cy="166" r="7" fill="#835DFF"/>
+</svg>

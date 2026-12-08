@@ -1,0 +1,77 @@
+---
+import { SCHOOL } from '../../data/school';
+---
+
+<footer class="tv-hide relative mt-20 px-4 pb-6 sm:px-6">
+  <div class="mx-auto max-w-7xl">
+    <div class="pointer-events-none flex justify-end pr-6 sm:pr-14">
+      <img
+        src="/svg/mascot-peeking-duo.svg"
+        alt=""
+        width="240"
+        height="90"
+        loading="lazy"
+        class="-mb-2 h-20 w-auto sm:h-24"
+        aria-hidden="true"
+      />
+    </div>
+
+    <div class="hc-card rounded-[2rem] bg-brand-purple px-6 py-10 text-white sm:px-12 sm:py-14">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-5">
+          <div class="flex items-center gap-3">
+            <img src="/svg/logo-sumber-budi.svg" alt="Logo SLB B-C Sumber Budi" width="44" height="44" class="h-11 w-11 rounded-2xl bg-white p-0.5" />
+            <div>
+              <p class="font-display text-xl font-extrabold">{SCHOOL.officialName}</p>
+              <p class="text-balance text-sm font-medium text-white/85">{SCHOOL.foundation}</p>
+            </div>
+          </div>
+          <p class="max-w-md text-sm leading-relaxed text-white/90">
+            Sekolah Luar Biasa swasta terakreditasi A dan penerima resmi {SCHOOL.freeSchoolProgram} bagi peserta didik Tunarungu (Tipe B) dan Tunagrahita (Tipe C).
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold">NPSN {SCHOOL.npsn}</span>
+            <span class="rounded-full bg-brand-yellow px-3.5 py-1 text-xs font-extrabold text-ink">{SCHOOL.accreditation}</span>
+            <span class="rounded-full bg-brand-green px-3.5 py-1 text-xs font-extrabold text-white">Gratis DKI 2026/2027</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 lg:col-span-3">
+          <h2 class="font-display text-base font-extrabold text-brand-yellow">Navigasi</h2>
+          <ul class="space-y-2 text-sm font-semibold text-white/90">
+            <li><a href="/" class="hover:text-white hover:underline">Beranda Sekolah</a></li>
+            <li><a href="/spmb" class="hover:text-white hover:underline">Info SPMB &amp; Pendaftaran Gratis</a></li>
+            <li><a href="/belajar" class="hover:text-white hover:underline">Hub Literasi Visual (/belajar)</a></li>
+            <li><a href="/#layanan" class="hover:text-white hover:underline">Layanan Tipe B &amp; C</a></li>
+            <li><a href="/#lokasi" class="hover:text-white hover:underline">Lokasi &amp; Kontak</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3 lg:col-span-4">
+          <h2 class="font-display text-base font-extrabold text-brand-yellow">Alamat &amp; Kontak Resmi</h2>
+          <p class="text-sm leading-relaxed text-white/90">{SCHOOL.address}</p>
+          <ul class="space-y-1.5 text-sm font-semibold text-white">
+            <li>Telepon Kantor: {SCHOOL.phoneOffice}</li>
+            <li>
+              WhatsApp:
+              <a href={SCHOOL.whatsappHref} target="_blank" rel="noopener noreferrer" class="underline decoration-brand-yellow decoration-2 underline-offset-4 hover:text-brand-yellow">
+                {SCHOOL.whatsappDisplay}
+              </a>
+            </li>
+            <li>
+              Email:
+              <a href={`mailto:${SCHOOL.email}`} class="underline decoration-brand-yellow decoration-2 underline-offset-4 hover:text-brand-yellow">
+                {SCHOOL.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-6 text-xs font-semibold text-white/80">
+        <p>&copy; 2026 {SCHOOL.name}.</p>
+        <p>{SCHOOL.curriculum} · {SCHOOL.schedule}</p>
+      </div>
+    </div>
+  </div>
+</footer>

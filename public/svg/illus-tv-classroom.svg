@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none" role="img" aria-label="Ilustrasi TV kelas interaktif dengan balok SPOK">
+  <rect x="130" y="176" width="60" height="16" rx="6" fill="#27272A"/>
+  <rect x="96" y="188" width="128" height="14" rx="7" fill="#18181B"/>
+  <rect x="24" y="24" width="272" height="158" rx="22" fill="#18181B"/>
+  <rect x="36" y="36" width="248" height="134" rx="14" fill="#FDF8EC"/>
+  <rect x="52" y="52" width="84" height="12" rx="6" fill="#E4DEC8"/>
+  <circle cx="256" cy="58" r="6" fill="#00B142"/>
+  <circle cx="238" cy="58" r="6" fill="#FFC815"/>
+  <g transform="translate(52, 80)">
+    <rect x="0" y="0" width="50" height="44" rx="12" fill="#0092E1"/>
+    <rect x="0" y="38" width="50" height="6" rx="3" fill="#006CA8"/>
+    <text x="25" y="27" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="20">S</text>
+  </g>
+  <g transform="translate(110, 80)">
+    <rect x="0" y="0" width="50" height="44" rx="12" fill="#835DFF"/>
+    <rect x="0" y="38" width="50" height="6" rx="3" fill="#5D35D9"/>
+    <text x="25" y="27" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="20">P</text>
+  </g>
+  <g transform="translate(168, 80)">
+    <rect x="0" y="0" width="50" height="44" rx="12" fill="#FF6A1B"/>
+    <rect x="0" y="38" width="50" height="6" rx="3" fill="#CC4C08"/>
+    <text x="25" y="27" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="20">O</text>
+  </g>
+  <g transform="translate(226, 80)">
+    <rect x="0" y="0" width="42" height="44" rx="12" fill="#00B142"/>
+    <rect x="0" y="38" width="42" height="6" rx="3" fill="#008230"/>
+    <text x="21" y="27" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="20">K</text>
+  </g>
+  <rect x="52" y="138" width="144" height="16" rx="8" fill="#E9E3D2"/>
+  <rect x="52" y="138" width="98" height="16" rx="8" fill="#00B142"/>
+  <rect x="208" y="138" width="60" height="16" rx="8" fill="#835DFF"/>
+  <g transform="translate(248, 4)">
+    <circle cx="28" cy="28" r="24" fill="#FFC815"/>
+    <circle cx="21" cy="26" r="6" fill="#FFFFFF"/>
+    <circle cx="35" cy="26" r="6" fill="#FFFFFF"/>
+    <circle cx="20" cy="26" r="3" fill="#18181B"/>
+    <circle cx="34" cy="26" r="3" fill="#18181B"/>
+    <path d="M 24 34 Q 28 38 32 34" stroke="#18181B" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

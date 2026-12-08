@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="none" role="img" aria-label="Ilustrasi Modul SIBI Dasar">
+  <rect x="10" y="10" width="140" height="100" rx="24" fill="#ECFDF5"/>
+  <rect x="40" y="28" width="54" height="62" rx="16" fill="#FFFFFF" stroke="#00B142" stroke-width="4"/>
+  <path d="M56 72 V50 C56 47 61 47 61 50 V61 M61 61 V44 C61 41 66 41 66 44 V61 M66 61 V46 C66 43 71 43 71 46 V62 M71 62 V52 C71 49 76 49 76 52 V70 C76 76 70 80 64 80 C59 80 56 76 56 72 Z" fill="#FFC815" stroke="#1E1B4B" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="86" y="34" width="40" height="28" rx="12" fill="#835DFF"/>
+  <circle cx="99" cy="48" r="3" fill="#FFFFFF"/>
+  <circle cx="106" cy="48" r="3" fill="#FFFFFF"/>
+  <circle cx="113" cy="48" r="3" fill="#FFFFFF"/>
+  <circle cx="30" cy="36" r="6" fill="#FF6A1B"/>
+</svg>

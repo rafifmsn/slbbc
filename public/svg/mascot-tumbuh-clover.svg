@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" role="img" aria-label="Tumu, maskot semanggi hijau SLB B-C Sumber Budi">
+  <path d="M 162.93 162.93 C 134.26 191.60 126.42 158.00 100.00 158.00 C 73.58 158.00 65.74 191.60 37.07 162.93 C 8.40 134.26 42.00 126.42 42.00 100.00 C 42.00 73.58 8.40 65.74 37.07 37.07 C 65.74 8.40 73.58 42.00 100.00 42.00 C 126.42 42.00 134.26 8.40 162.93 37.07 C 191.60 65.74 158.00 73.58 158.00 100.00 C 158.00 126.42 191.60 134.26 162.93 162.93 Z" fill="#00B142"/>
+  <ellipse cx="64" cy="111" rx="8.5" ry="5" fill="#4DE07E" opacity="0.7"/>
+  <ellipse cx="136" cy="111" rx="8.5" ry="5" fill="#4DE07E" opacity="0.7"/>
+  <circle cx="82" cy="96" r="15.5" fill="#FFFFFF"/>
+  <circle cx="118" cy="96" r="15.5" fill="#FFFFFF"/>
+  <circle cx="82" cy="94" r="8" fill="#18181B"/>
+  <circle cx="118" cy="94" r="8" fill="#18181B"/>
+  <circle cx="85" cy="90.5" r="2.6" fill="#FFFFFF"/>
+  <circle cx="121" cy="90.5" r="2.6" fill="#FFFFFF"/>
+  <path d="M 65 104 Q 82 99 98 104 L 98 113 L 65 113 Z" fill="#00B142"/>
+  <path d="M 102 104 Q 118 99 135 104 L 135 113 L 102 113 Z" fill="#00B142"/>
+  <path d="M 92 113 Q 100 121 108 113" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</svg>

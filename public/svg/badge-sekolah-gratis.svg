@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" fill="none" role="img" aria-label="Stempel Sekolah Swasta Gratis DKI Jakarta 2026/2027">
+  <g transform="rotate(-3 160 48)">
+    <rect x="14" y="18" width="292" height="62" rx="31" fill="#18181B"/>
+    <rect x="10" y="12" width="292" height="62" rx="31" fill="#835DFF" stroke="#FFFFFF" stroke-width="4"/>
+    <path d="M 42 29 C 43.5 36 47 39.5 54 41 C 47 42.5 43.5 46 42 53 C 40.5 46 37 42.5 30 41 C 37 39.5 40.5 36 42 29 Z" fill="#FFC815"/>
+    <text x="166" y="40" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="0.4">SEKOLAH SWASTA GRATIS</text>
+    <text x="166" y="59" text-anchor="middle" fill="#E8DFFF" font-family="system-ui, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8">DKI JAKARTA 2026/2027</text>
+  </g>
+</svg>

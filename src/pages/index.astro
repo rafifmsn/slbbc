@@ -1,0 +1,455 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SCHOOL } from '../data/school';
+import heroGroupImg from '../assets/photos/hero-group.png';
+import studentsCardImg from '../assets/photos/students-card.png';
+import schoolEntranceImg from '../assets/photos/school-entrance.png';
+---
+
+<BaseLayout
+  title="SLB B-C Sumber Budi | Akreditasi A & Hub Literasi Visual"
+  currentPath="/"
+>
+  <section class="relative overflow-hidden px-4 pb-16 pt-10 sm:px-6 lg:pb-24 lg:pt-14">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div class="relative z-10 space-y-6 lg:col-span-6">
+        <h1 class="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+          Belajar
+          <img src="/svg/glyph-clover.svg" alt="" width="40" height="40" class="mx-1 inline-block h-8 w-8 align-middle sm:h-10 sm:w-10" aria-hidden="true" />
+          <span class="relative inline-block px-1.5">
+            Bahasa
+            <img
+              src="/svg/accent-word-oval.svg"
+              alt=""
+              width="200"
+              height="70"
+              class="pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+16px)] object-fill"
+              aria-hidden="true"
+            />
+          </span>
+          &amp;
+          <img src="/svg/glyph-sparkle.svg" alt="" width="40" height="40" class="mx-1 inline-block h-8 w-8 align-middle sm:h-10 sm:w-10" aria-hidden="true" />
+          Isyarat Lebih Ceria
+        </h1>
+
+        <p class="max-w-2xl text-pretty text-base leading-relaxed text-ink-muted sm:text-lg">
+          <strong>{SCHOOL.name}</strong> (NPSN {SCHOOL.npsn}, {SCHOOL.accreditation}) mendampingi peserta didik Tunarungu (Tipe B) dan Tunagrahita (Tipe C) di Petukangan Selatan, Jakarta Selatan dengan kelas kecil, pembelajaran visual konkret, dan hub literasi interaktif untuk TV kelas.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="/belajar" class="btn-tactile btn-tactile-primary px-7 py-3.5 text-base sm:text-lg">
+            <span>Buka Hub Literasi</span>
+            <img src="/svg/glyph-pill-arrow.svg" alt="" width="24" height="24" class="h-6 w-6 rounded-lg" aria-hidden="true" />
+          </a>
+          <a href="/spmb" class="btn-tactile btn-tactile-ghost px-6 py-3.5 text-base sm:text-lg">
+            <span>Info SPMB Gratis</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-6">
+        <img
+          src="/svg/accent-ribbon-loop.svg"
+          alt=""
+          width="600"
+          height="260"
+          class="pointer-events-none absolute -left-10 -top-10 w-[115%] max-w-none opacity-90"
+          aria-hidden="true"
+        />
+
+        <div class="hc-card relative overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+          <Image
+            src={heroGroupImg}
+            alt="Siswa dan guru SLB B-C Sumber Budi berfoto bersama di halaman sekolah"
+            format="webp"
+            widths={[640, 960, 1280]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="eager"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+
+        <img
+          src="/svg/badge-akreditasi-a.svg"
+          alt="Lencana Akreditasi A BAN-PDM 2025 sampai 2030"
+          width="116"
+          height="116"
+          class="pointer-events-none absolute -right-3 -top-6 h-24 w-24 rotate-6 drop-shadow-md sm:-right-6 sm:h-28 sm:w-28"
+        />
+
+        <img
+          src="/svg/mascot-budi-star.svg"
+          alt=""
+          width="112"
+          height="112"
+          class="pointer-events-none absolute -bottom-7 -left-4 h-24 w-24 -rotate-6 drop-shadow-md sm:-left-7 sm:h-28 sm:w-28"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-6 sm:px-6" aria-label="Ringkasan data terverifikasi sekolah">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="hc-card rounded-3xl border-2 border-brand-purple/20 bg-white p-6">
+        <p class="font-display text-4xl font-extrabold text-brand-purple">{SCHOOL.stats.studentsTotal}</p>
+        <p class="mt-1 font-display text-base font-bold text-ink">Siswa Aktif</p>
+        <p class="mt-1 text-sm text-ink-muted">
+          Tersebar di {SCHOOL.stats.classesTotal} rombel dengan rata-rata {SCHOOL.stats.avgStudentsPerClass} siswa per kelas.
+        </p>
+      </div>
+
+      <div class="hc-card rounded-3xl border-2 border-brand-blue/20 bg-white p-6">
+        <p class="font-display text-4xl font-extrabold text-brand-blue">{SCHOOL.stats.teachersTotal}</p>
+        <p class="mt-1 font-display text-base font-bold text-ink">Guru Berdedikasi</p>
+        <p class="mt-1 text-sm text-ink-muted">
+          {SCHOOL.stats.teachersS1Percent} berkualifikasi S1+ dan {SCHOOL.stats.teachersCertifiedPercent} telah bersertifikasi pendidik.
+        </p>
+      </div>
+
+      <div class="hc-card rounded-3xl border-2 border-brand-green/20 bg-white p-6">
+        <p class="font-display text-4xl font-extrabold text-brand-green">{SCHOOL.accreditation}</p>
+        <p class="mt-1 font-display text-base font-bold text-ink">Terverifikasi BAN-PDM</p>
+        <p class="mt-1 text-sm text-ink-muted">
+          {SCHOOL.accreditationSk}, berlaku resmi {SCHOOL.accreditationPeriod}.
+        </p>
+      </div>
+
+      <div class="hc-card rounded-3xl border-2 border-brand-orange/25 bg-white p-6">
+        <p class="font-display text-4xl font-extrabold text-brand-orange">100%</p>
+        <p class="mt-1 font-display text-base font-bold text-ink">Sekolah Swasta Gratis</p>
+        <p class="mt-1 text-sm text-ink-muted">
+          Penerima resmi {SCHOOL.freeSchoolDecree} (kuota {SCHOOL.freeSchoolQuota} siswa) dan program PIP.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="layanan" class="px-4 py-16 sm:px-6 lg:py-24">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <div class="relative flex flex-col items-center lg:col-span-5">
+          <div class="relative w-full max-w-sm">
+            <Image
+              src={studentsCardImg}
+              alt="Empat siswa SLB B-C Sumber Budi tersenyum mengenakan seragam sekolah"
+              format="webp"
+              widths={[400, 640]}
+              sizes="(max-width: 1024px) 90vw, 380px"
+              loading="lazy"
+              class="scallop-mask aspect-square w-full object-cover shadow-lg"
+            />
+            <img
+              src="/svg/mascot-sibi-cloud.svg"
+              alt=""
+              width="96"
+              height="96"
+              loading="lazy"
+              class="pointer-events-none absolute -left-5 -top-4 h-20 w-20 drop-shadow-md sm:h-24 sm:w-24"
+              aria-hidden="true"
+            />
+            <img
+              src="/svg/mascot-tumbuh-clover.svg"
+              alt=""
+              width="92"
+              height="92"
+              loading="lazy"
+              class="pointer-events-none absolute -bottom-4 -right-4 h-20 w-20 drop-shadow-md sm:h-24 sm:w-24"
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="mt-8 text-center">
+            <img src="/svg/accent-squiggle-wave.svg" alt="" width="200" height="24" loading="lazy" class="mx-auto mb-3 h-5 w-auto" aria-hidden="true" />
+            <p class="font-display text-lg font-extrabold text-ink">
+              {SCHOOL.curriculum}
+            </p>
+            <p class="text-sm font-semibold text-ink-muted">
+              {SCHOOL.schedule} · {SCHOOL.stats.classrooms} Ruang Kelas · {SCHOOL.stats.libraries} Perpustakaan
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-6 lg:col-span-7">
+          <div>
+            <p class="font-display text-sm font-extrabold uppercase tracking-wider text-brand-purple">
+              Layanan Pendidikan Khusus
+            </p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+              Pendampingan Hangat untuk Tipe B &amp; Tipe C
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-ink-muted">
+              Setiap anak memiliki ritme belajar unik. Kami membagi layanan secara terarah agar siswa Tunarungu (Tipe B) dan Tunagrahita (Tipe C) mendapatkan metode komunikasi dan latihan yang paling sesuai.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            {SCHOOL.services.map((service) => (
+              <article
+                class={`hc-card rounded-3xl border-2 bg-white p-6 ${
+                  service.color === 'blue' ? 'border-brand-blue/30' : 'border-brand-green/30'
+                }`}
+              >
+                <span
+                  class={`inline-flex rounded-full px-3.5 py-1 text-xs font-extrabold text-white ${
+                    service.color === 'blue' ? 'bg-brand-blue' : 'bg-brand-green'
+                  }`}
+                >
+                  {service.code}
+                </span>
+                <h3 class="mt-3 font-display text-xl font-extrabold text-ink">{service.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{service.summary}</p>
+                <ul class="mt-4 space-y-2 text-sm font-semibold text-ink">
+                  {service.highlights.map((item) => (
+                    <li class="flex items-start gap-2">
+                      <span
+                        class={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                          service.color === 'blue' ? 'bg-brand-blue' : 'bg-brand-green'
+                        }`}
+                        aria-hidden="true"
+                      ></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
+            {SCHOOL.grades.map((g) => (
+              <div class="hc-card rounded-2xl border border-ink/10 bg-white px-4 py-3 text-center">
+                <p class="font-display text-lg font-extrabold text-brand-purple">{g.level}</p>
+                <p class="mt-0.5 text-xs font-semibold text-ink-muted">{g.label.split('(')[0].trim()}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hub-literasi" class="px-4 py-10 sm:px-6 lg:py-16">
+    <div class="hc-card mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] border-2 border-ink/10 bg-white p-6 sm:p-10 lg:p-14">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-5 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full bg-brand-orange/15 px-4 py-1.5 text-xs font-extrabold text-brand-orange-dark">
+            <img src="/svg/glyph-flower.svg" alt="" width="16" height="16" class="h-4 w-4" aria-hidden="true" />
+            <span>Media Belajar TV Kelas &amp; Laptop</span>
+          </div>
+
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+            Hub Literasi Visual &amp; Isyarat SIBI untuk Kelas Besar
+          </h2>
+
+          <p class="text-base leading-relaxed text-ink-muted">
+            Dirancang khusus bersama guru SLB B-C Sumber Budi untuk mengoptimalkan {SCHOOL.stats.classroomTvs} TV kelas yang tersedia. Seluruh soal latihan menggunakan <strong>foto objek nyata yang konkret</strong>, navigasi keyboard penuh, dan mode kamera isyarat SIBI opsional.
+          </p>
+
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div class="rounded-2xl bg-cream p-4">
+              <p class="font-display text-base font-extrabold text-brand-purple">Ejaan Konkret &amp; Kata Baku</p>
+              <p class="mt-1 text-sm text-ink-muted">Latihan melengkapi huruf, imbuhan, dan ejaan EYD dengan petunjuk bertahap.</p>
+            </div>
+            <div class="rounded-2xl bg-cream p-4">
+              <p class="font-display text-base font-extrabold text-brand-blue">Susun Kalimat SPOK</p>
+              <p class="mt-1 text-sm text-ink-muted">Balok Subjek, Predikat, Objek, dan Keterangan berkode warna yang mudah dipahami.</p>
+            </div>
+            <div class="rounded-2xl bg-cream p-4">
+              <p class="font-display text-base font-extrabold text-brand-green">Latihan Adaptif &amp; Ringkasan</p>
+              <p class="mt-1 text-sm text-ink-muted">Soal menyesuaikan kemampuan siswa secara otomatis dengan ringkasan skor instan di akhir sesi.</p>
+            </div>
+            <div class="rounded-2xl bg-cream p-4">
+              <p class="font-display text-base font-extrabold text-brand-orange">Opsional Kamera SIBI</p>
+              <p class="mt-1 text-sm text-ink-muted">Deteksi 24 huruf statis SIBI langsung di browser dengan tombol 1-klik kembali ke keyboard.</p>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="/belajar" class="btn-tactile btn-tactile-success px-7 py-3.5 text-base sm:text-lg">
+              <span>Coba Hub Literasi Sekarang</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col items-center gap-6 lg:col-span-5">
+          <img
+            src="/svg/illus-tv-classroom.svg"
+            alt="Ilustrasi TV kelas interaktif menampilkan balok SPOK berwarna"
+            width="320"
+            height="220"
+            loading="lazy"
+            class="w-full max-w-sm"
+          />
+          <div class="flex items-center justify-center gap-6">
+            <img
+              src="/svg/illus-sibi-hello.svg"
+              alt="Ilustrasi sapaan bahasa isyarat"
+              width="120"
+              height="120"
+              loading="lazy"
+              class="h-24 w-24 sm:h-28 sm:w-28"
+            />
+            <img
+              src="/svg/mascot-kata-book.svg"
+              alt=""
+              width="110"
+              height="110"
+              loading="lazy"
+              class="h-24 w-24 sm:h-28 sm:w-28"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-10 sm:px-6">
+    <div class="hc-card relative mx-auto max-w-7xl overflow-hidden rounded-[2.25rem] bg-brand-yellow p-6 sm:p-10 lg:p-12">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div class="space-y-4 lg:col-span-8">
+          <img
+            src="/svg/badge-sekolah-gratis.svg"
+            alt="Stempel Sekolah Swasta Gratis DKI Jakarta 2026/2027"
+            width="280"
+            height="84"
+            loading="lazy"
+            class="h-16 w-auto sm:h-20"
+          />
+          <h2 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+            Penerimaan Peserta Didik Baru (SPMB) Tanpa Biaya SPP
+          </h2>
+          <p class="max-w-2xl text-base font-medium leading-relaxed text-ink/85">
+            Berdasarkan {SCHOOL.freeSchoolDecree}, {SCHOOL.name} mendapatkan alokasi pendanaan pendidikan DKI Jakarta untuk kuota {SCHOOL.freeSchoolQuota} peserta didik jenjang TKLB, SDLB, SMPLB, dan SMALB.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/spmb" class="btn-tactile btn-tactile-primary px-6 py-3 text-base">
+              <span>Lihat Alur &amp; Syarat SPMB</span>
+            </a>
+            <a
+              href={SCHOOL.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-tactile btn-tactile-ghost px-6 py-3 text-base"
+            >
+              <span>Tanya via WhatsApp ({SCHOOL.whatsappDisplay})</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center lg:col-span-4">
+          <div class="relative flex items-end justify-center py-2">
+            <img
+              src="/svg/mascot-semangat-arch.svg"
+              alt=""
+              width="200"
+              height="200"
+              loading="lazy"
+              class="relative z-10 h-40 w-40 -rotate-8 drop-shadow-md sm:h-48 sm:w-48"
+              aria-hidden="true"
+            />
+            <img
+              src="/svg/mascot-budi-star.svg"
+              alt=""
+              width="160"
+              height="160"
+              loading="lazy"
+              class="-ml-8 mb-4 h-32 w-32 rotate-12 drop-shadow-md sm:h-40 sm:w-40"
+              aria-hidden="true"
+            />
+            <img
+              src="/svg/glyph-clover.svg"
+              alt=""
+              width="36"
+              height="36"
+              loading="lazy"
+              class="pointer-events-none absolute -top-1 left-2 h-8 w-8 -rotate-12"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lokasi" class="px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12">
+      <div class="relative lg:col-span-6">
+        <div class="hc-card overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-lg">
+          <Image
+            src={schoolEntranceImg}
+            alt="Gerbang masuk dan papan nama resmi SLB B-C Sumber Budi di Petukangan Selatan"
+            format="webp"
+            widths={[640, 960]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+        <img
+          src="/svg/mascot-ceria-sun.svg"
+          alt=""
+          width="96"
+          height="96"
+          loading="lazy"
+          class="pointer-events-none absolute -bottom-5 -right-3 h-20 w-20 drop-shadow-md sm:h-24 sm:w-24"
+          aria-hidden="true"
+        />
+      </div>
+
+      <div class="space-y-5 lg:col-span-6">
+        <p class="font-display text-sm font-extrabold uppercase tracking-wider text-brand-green">
+          Kunjungi Sekolah Kami
+        </p>
+        <h2 class="font-display text-3xl font-extrabold leading-tight text-ink sm:text-4xl">
+          Lokasi &amp; Kontak Resmi {SCHOOL.name}
+        </h2>
+        <p class="text-base leading-relaxed text-ink-muted">
+          Berlokasi strategis di Petukangan Selatan, Pesanggrahan, Jakarta Selatan (dekat SDN Petukangan Selatan 05 dan SMAN 90 Jakarta). Silakan hubungi kami sebelum berkunjung untuk menjadwalkan konsultasi atau asesmen calon siswa.
+        </p>
+
+        <dl class="hc-card space-y-4 rounded-3xl border border-ink/10 bg-white p-6 text-sm sm:text-base">
+          <div>
+            <dt class="font-display text-xs font-extrabold uppercase tracking-wider text-ink-muted">Alamat</dt>
+            <dd class="mt-1 font-semibold text-ink">{SCHOOL.address}</dd>
+          </div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <dt class="font-display text-xs font-extrabold uppercase tracking-wider text-ink-muted">Telepon Kantor</dt>
+              <dd class="mt-1 font-bold text-ink">{SCHOOL.phoneOffice}</dd>
+            </div>
+            <div>
+              <dt class="font-display text-xs font-extrabold uppercase tracking-wider text-ink-muted">WhatsApp Sekolah</dt>
+              <dd class="mt-1 font-bold text-brand-green-dark">{SCHOOL.whatsappDisplay}</dd>
+            </div>
+          </div>
+          <div>
+            <dt class="font-display text-xs font-extrabold uppercase tracking-wider text-ink-muted">Email Resmi</dt>
+            <dd class="mt-1 font-semibold text-ink">{SCHOOL.email}</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a
+            href={SCHOOL.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tactile btn-tactile-success px-6 py-3 text-base"
+          >
+            <span>Hubungi WhatsApp</span>
+          </a>
+          <a
+            href={SCHOOL.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-tactile btn-tactile-ghost px-6 py-3 text-base"
+          >
+            <span>Buka di Google Maps</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
