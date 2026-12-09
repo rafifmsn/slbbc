@@ -1,4 +1,4 @@
-# SLB B-C Sumber Budi Web Platform & Visual Learning Hub
+# rafifmsn/slbbc
 
 ![Astro 5](https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
