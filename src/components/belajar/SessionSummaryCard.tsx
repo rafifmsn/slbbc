@@ -8,18 +8,19 @@ interface SessionSummaryCardProps {
   exercises: ExerciseItem[];
   outcomes: AnswerOutcome[];
   onRestart: () => void;
+  onChangeSetup?: () => void;
 }
 
 const BADGE_META = {
   bintang_emas: {
     title: 'Bintang Emas!',
-    subtitle: 'Hebat sekali! Pemahaman bahasa Indonesiamu sangat kuat.',
+    subtitle: 'Hebat sekali! Pemahaman materimu di ronde ini sangat kuat.',
     mascot: '/svg/mascot-ceria-sun.svg',
     pillClass: 'bg-brand-yellow text-ink',
   },
   semangat_hebat: {
     title: 'Semangat Hebat!',
-    subtitle: 'Bagus! Terus berlatih agar semua kalimat dan ejaan makin lancar.',
+    subtitle: 'Bagus! Terus berlatih agar semua materi makin lancar.',
     mascot: '/svg/mascot-budi-star.svg',
     pillClass: 'bg-brand-purple text-white',
   },
@@ -36,6 +37,7 @@ export function SessionSummaryCard({
   exercises,
   outcomes,
   onRestart,
+  onChangeSetup,
 }: SessionSummaryCardProps) {
   const badge = BADGE_META[summary.encouragementBadge];
   const missedPairs = outcomes
@@ -134,6 +136,11 @@ export function SessionSummaryCard({
       <LazyAiReviewCard summary={summary} outcomes={outcomes} />
 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {onChangeSetup ? (
+          <TactileButton variant="ghost" size="lg" onClick={onChangeSetup}>
+            Ubah Level / Topik
+          </TactileButton>
+        ) : null}
         <TactileButton variant="primary" size="lg" shortcutHint="Enter" onClick={onRestart}>
           Main Ronde Baru
         </TactileButton>

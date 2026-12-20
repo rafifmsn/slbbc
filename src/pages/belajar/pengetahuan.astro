@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PengetahuanHub } from '../../components/belajar/PengetahuanHub';
+---
+
+<BaseLayout
+  title="Pengetahuan Umum | Hub Belajar SLB B-C Sumber Budi"
+  description="Latihan interaktif 3 level untuk IPAS, IPA/IPS terapan, keselamatan diri, dan urutan langkah kemandirian (Task Analysis) siswa SLB B-C Sumber Budi."
+  currentPath="/belajar/pengetahuan"
+>
+  <PengetahuanHub client:only="react">
+    <div
+      slot="fallback"
+      aria-busy="true"
+      aria-label="Menyiapkan latihan pengetahuan umum"
+      class="mx-auto max-w-4xl px-4 py-8 sm:px-6"
+    >
+      <div class="hc-card space-y-5 rounded-[2rem] border-2 border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+        <div class="h-8 w-56 animate-pulse rounded-xl bg-cream-dark" />
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="h-24 animate-pulse rounded-2xl bg-cream" />
+          <div class="h-24 animate-pulse rounded-2xl bg-cream" />
+          <div class="h-24 animate-pulse rounded-2xl bg-cream" />
+        </div>
+        <div class="h-32 animate-pulse rounded-2xl bg-cream" />
+      </div>
+    </div>
+  </PengetahuanHub>
+</BaseLayout>
