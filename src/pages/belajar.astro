@@ -5,7 +5,7 @@ import { LEARNING_MODULES } from '../data/modules';
 
 <BaseLayout
   title="Hub Belajar Interaktif | SLB B-C Sumber Budi"
-  description="Pilih modul belajar interaktif visual untuk siswa SLB B-C Sumber Budi: Bahasa Indonesia, Numerasi, SIBI Dasar, dan Pengetahuan Umum."
+  description="Pilih modul belajar interaktif visual untuk siswa SLB B-C Sumber Budi: Bahasa Indonesia, Numerasi Dasar, dan Pengetahuan Umum dalam 3 level kemampuan."
   currentPath="/belajar"
 >
   <section class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
@@ -18,7 +18,7 @@ import { LEARNING_MODULES } from '../data/modules';
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
       {LEARNING_MODULES.map((mod) => {
         const isActive = mod.status === 'active';
         return (

@@ -92,8 +92,13 @@ describe('LiteracyHub Exercises UI', () => {
     expect(screen.getByText('Skor Ronde: 2/3')).toBeInTheDocument();
   });
 
-  it('keeps the rendered photo src synchronized with the active exercise after client mount', () => {
+  it('shows Level + Topic entry gate first, then synchronizes rendered photo src after starting a round', () => {
     render(<LiteracyHub roundSize={4} />);
+
+    expect(screen.getByRole('heading', { name: /Pilih Level Kemampuan/i })).toBeInTheDocument();
+    expect(screen.getByText(/Ringkasan Singkat:/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Mulai Latihan/i }));
 
     const img = screen.getByRole('img') as HTMLImageElement;
     const src = img.getAttribute('src') ?? '';

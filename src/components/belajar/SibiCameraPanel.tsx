@@ -260,7 +260,7 @@ export function SibiCameraPanel({
             Mode Kamera Isyarat SIBI
           </p>
           <p className="text-[11px] font-semibold text-ink-muted">
-            Huruf J dan Z diketik lewat keyboard.
+            Abjad jari statis A-I dan K-Y.
           </p>
         </div>
         <TactileButton variant="ghost" size="md" onClick={() => onFallbackToKeyboard()}>

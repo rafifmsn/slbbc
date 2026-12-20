@@ -1,6 +1,8 @@
 import { MULBERRY_BANK, type MulberryEntry } from '../../data/literacy/mulberry-bank';
 import { SPOK_GRAPHS } from '../../data/literacy/spok';
 import { EYD_PAIRS } from '../../data/literacy/eyd';
+import { FUNCTIONAL_TEXTS, type FunctionalTextItem } from '../../data/literacy/functional-texts';
+import type { LearningLevel } from '../belajar/levels';
 import {
   DECK_STORAGE_KEY,
   RECENT_STORAGE_KEY,
@@ -124,6 +126,12 @@ const SPELLABLE_WORDS = MULBERRY_BANK.filter(
   (w) => /^[a-z]+(-[a-z]+)?$/i.test(w.word) && w.word.length >= 2 && w.word.length <= 12,
 );
 
+const SHORT_SPELLABLE_WORDS = SPELLABLE_WORDS.filter(
+  (w) => /^[a-z]+$/i.test(w.word) && w.word.length >= 3 && w.word.length <= 6,
+);
+
+const ADVANCED_SPELLABLE_WORDS = SPELLABLE_WORDS.filter((w) => w.word.length >= 5);
+
 function buildClozeSentence(entry: MulberryEntry): string | undefined {
   if (entry.pos === 'verb') {
     return `Adik sedang _______ di rumah.`;
@@ -144,9 +152,11 @@ function buildMaskedSpellingExercise(
   entry: MulberryEntry,
   mastery: Record<string, MasteryRecord>,
   rng: () => number,
+  level: LearningLevel = 'sdlb',
 ): ExerciseItem {
   const skillId = `spell:${entry.id}`;
-  const prob = mastery[skillId]?.masteryProb ?? 0.25;
+  const rawProb = mastery[skillId]?.masteryProb ?? 0.25;
+  const prob = level === 'dasar' ? Math.min(rawProb, 0.35) : level === 'smplb' ? Math.max(rawProb, 0.55) : rawProb;
   const variant = Math.floor(rng() * Math.max(2, entry.word.length));
   const maskedDisplay = buildMaskedWordByMastery(entry.word, prob, variant);
   const firstHiddenIdx = maskedDisplay.indexOf('_');
@@ -155,7 +165,7 @@ function buildMaskedSpellingExercise(
       ? (entry.word[firstHiddenIdx]?.toUpperCase() ?? entry.word[0].toUpperCase())
       : entry.word[0].toUpperCase();
 
-  const useCloze = prob >= 0.45 && rng() < 0.4;
+  const useCloze = level !== 'dasar' && prob >= 0.45 && rng() < (level === 'smplb' ? 0.55 : 0.4);
   const clozeSentence = useCloze ? buildClozeSentence(entry) : undefined;
 
   return {
@@ -201,13 +211,15 @@ function buildRakitImbuhanExercise(
   cand: AffixCandidate,
   mastery: Record<string, MasteryRecord>,
   rng: () => number,
+  level: LearningLevel = 'sdlb',
 ): ExerciseItem {
   const skillId = cand.id;
   const prob = mastery[skillId]?.masteryProb ?? 0.25;
   const answer = inflectAffix(cand.prefix, cand.root);
   const distractors = buildAffixDistractors(cand.prefix, cand.root, answer);
   const choices = shuffleWithRng([answer, ...distractors], rng);
-  const inputMode: 'choices' | 'type' = prob >= 0.65 ? 'type' : 'choices';
+  const inputMode: 'choices' | 'type' =
+    level === 'dasar' ? 'choices' : level === 'smplb' && prob >= 0.4 ? 'type' : prob >= 0.65 ? 'type' : 'choices';
 
   return {
     id: `${cand.id}:${inputMode}`,
@@ -240,6 +252,7 @@ function capitalizeFirst(text: string): string {
 function buildSpokExercise(
   graphIdx: number,
   rng: () => number,
+  level: LearningLevel = 'sdlb',
 ): ExerciseItem {
   const graph = SPOK_GRAPHS[graphIdx % SPOK_GRAPHS.length];
   const sIdx = Math.floor(rng() * graph.subjects.length);
@@ -251,7 +264,8 @@ function buildSpokExercise(
   const verbPair = graph.verbs[vIdx];
   const obj = graph.objects[oIdx];
   const comp = graph.complements[kIdx];
-  const isPassive = rng() < 0.35;
+  const passiveChance = level === 'dasar' ? 0 : level === 'smplb' ? 0.55 : 0.25;
+  const isPassive = rng() < passiveChance;
 
   const ordered = isPassive
     ? [capitalizeFirst(obj), verbPair.passive, subject, comp]
@@ -324,9 +338,17 @@ const ANTONYM_ENTRIES = MULBERRY_BANK.filter((w) => typeof w.antonym === 'string
 function buildVocabExercise(
   entry: MulberryEntry,
   rng: () => number,
+  level: LearningLevel = 'sdlb',
 ): ExerciseItem {
   const hasAntonym = Boolean(entry.antonym);
-  const modeRoll = hasAntonym && rng() < 0.35 ? 'antonym' : rng() < 0.5 ? 'meaning_to_word' : 'word_to_meaning';
+  const modeRoll =
+    level === 'dasar'
+      ? 'meaning_to_word'
+      : hasAntonym && rng() < 0.35
+        ? 'antonym'
+        : rng() < 0.5
+          ? 'meaning_to_word'
+          : 'word_to_meaning';
 
   if (modeRoll === 'antonym' && entry.antonym) {
     const otherWords = shuffleWithRng(
@@ -406,6 +428,26 @@ function buildVocabExercise(
   };
 }
 
+function buildReadingFunctionalExercise(
+  item: FunctionalTextItem,
+  rng: () => number,
+): ExerciseItem {
+  const choices = shuffleWithRng([item.answer, ...item.distractors], rng);
+  return {
+    id: `bacaan:${item.id}`,
+    kind: 'reading_functional',
+    skillId: `bacaan:${item.id}`,
+    conceptKey: item.id,
+    photoLabel: item.passage.title,
+    promptText: item.question,
+    readingPassage: item.passage,
+    answer: item.answer,
+    choices,
+    hints: item.hints,
+    explanation: item.explanation,
+  };
+}
+
 function drawFromShuffleBag(
   modeKey: string,
   allIds: string[],
@@ -426,10 +468,12 @@ function drawFromShuffleBag(
 
 export function generateRound(options: {
   mode: ExerciseKind | 'mixed';
+  level?: LearningLevel;
   mastery: Record<string, MasteryRecord>;
   count?: number;
   seed?: number;
 }): ExerciseItem[] {
+  const level: LearningLevel = options.level ?? 'sdlb';
   const count = options.count ?? 10;
   const rng = createRng(options.seed ?? Date.now());
   const nowIso = new Date().toISOString();
@@ -443,10 +487,21 @@ export function generateRound(options: {
   const pickedRoundIds: string[] = [];
   const items: ExerciseItem[] = [];
 
+  const mixedModesByLevel: Record<LearningLevel, ExerciseKind[]> = {
+    dasar: ['masked_spelling', 'vocab_synonym', 'spok_order'],
+    sdlb: ['masked_spelling', 'rakit_imbuhan', 'spok_order', 'eyd_baku', 'vocab_synonym'],
+    smplb: ['masked_spelling', 'rakit_imbuhan', 'spok_order', 'eyd_baku', 'vocab_synonym', 'reading_functional'],
+  };
+
   const modes: ExerciseKind[] =
-    options.mode === 'mixed'
-      ? ['masked_spelling', 'rakit_imbuhan', 'spok_order', 'eyd_baku', 'vocab_synonym']
-      : [options.mode];
+    options.mode === 'mixed' ? mixedModesByLevel[level] : [options.mode];
+
+  const spellPool =
+    level === 'dasar'
+      ? SHORT_SPELLABLE_WORDS
+      : level === 'smplb'
+        ? ADVANCED_SPELLABLE_WORDS
+        : SPELLABLE_WORDS;
 
   const maxBktSlots = Math.min(3, Math.floor(count * 0.3));
   let bktInjected = 0;
@@ -474,20 +529,20 @@ export function generateRound(options: {
           const weakSpell = weakSkillIds.find((s) => s.startsWith('spell:'));
           if (weakSpell) {
             const id = weakSpell.replace('spell:', '');
-            entry = SPELLABLE_WORDS.find((w) => w.id === id);
+            entry = spellPool.find((w) => w.id === id);
           }
         }
         if (!entry) {
           const id = drawFromShuffleBag(
-            'masked_spelling',
-            SPELLABLE_WORDS.map((w) => w.id),
+            `masked_spelling:${level}`,
+            spellPool.map((w) => w.id),
             recentSet,
             deckState,
             rng,
           );
-          entry = SPELLABLE_WORDS.find((w) => w.id === id) ?? SPELLABLE_WORDS[0];
+          entry = spellPool.find((w) => w.id === id) ?? spellPool[0];
         }
-        candidate = buildMaskedSpellingExercise(entry, options.mastery, rng);
+        candidate = buildMaskedSpellingExercise(entry, options.mastery, rng, level);
       } else if (targetKind === 'rakit_imbuhan') {
         let cand: AffixCandidate | undefined;
         if (tryBkt) {
@@ -506,28 +561,38 @@ export function generateRound(options: {
           );
           cand = AFFIX_POOL.find((a) => a.id === id) ?? AFFIX_POOL[0];
         }
-        candidate = buildRakitImbuhanExercise(cand, options.mastery, rng);
+        candidate = buildRakitImbuhanExercise(cand, options.mastery, rng, level);
       } else if (targetKind === 'spok_order') {
         const graphIds = SPOK_GRAPHS.map((g) => g.id);
         const pickedGraphId = drawFromShuffleBag('spok_order', graphIds, new Set(), deckState, rng);
         const graphIdx = Math.max(0, SPOK_GRAPHS.findIndex((g) => g.id === pickedGraphId));
-        candidate = buildSpokExercise(graphIdx, rng);
+        candidate = buildSpokExercise(graphIdx, rng, level);
       } else if (targetKind === 'eyd_baku') {
         const eydIds = EYD_PAIRS.map((e) => e.id);
         const pickedEydId = drawFromShuffleBag('eyd_baku', eydIds, recentSet, deckState, rng);
         const eydIdx = Math.max(0, EYD_PAIRS.findIndex((e) => e.id === pickedEydId));
         candidate = buildEydDetektifExercise(eydIdx, rng);
+      } else if (targetKind === 'reading_functional') {
+        const ftIds = FUNCTIONAL_TEXTS.map((f) => f.id);
+        const pickedFtId = drawFromShuffleBag('reading_functional', ftIds, recentSet, deckState, rng);
+        const ftItem = FUNCTIONAL_TEXTS.find((f) => f.id === pickedFtId) ?? FUNCTIONAL_TEXTS[0];
+        candidate = buildReadingFunctionalExercise(ftItem, rng);
       } else {
-        const pool = rng() < 0.25 && ANTONYM_ENTRIES.length > 0 ? ANTONYM_ENTRIES : MULBERRY_BANK;
+        const pool =
+          level === 'dasar'
+            ? SHORT_SPELLABLE_WORDS
+            : rng() < 0.25 && ANTONYM_ENTRIES.length > 0
+              ? ANTONYM_ENTRIES
+              : MULBERRY_BANK;
         const id = drawFromShuffleBag(
-          'vocab_synonym',
+          `vocab_synonym:${level}`,
           pool.map((w) => w.id),
           recentSet,
           deckState,
           rng,
         );
         const entry = MULBERRY_BANK.find((w) => w.id === id) ?? pool[0];
-        candidate = buildVocabExercise(entry, rng);
+        candidate = buildVocabExercise(entry, rng, level);
       }
 
       const concept = candidate.conceptKey ?? candidate.photoLabel;

@@ -3,7 +3,8 @@ export type ExerciseKind =
   | 'rakit_imbuhan'
   | 'spok_order'
   | 'eyd_baku'
-  | 'vocab_synonym';
+  | 'vocab_synonym'
+  | 'reading_functional';
 
 export type SpokRole = 'Subjek' | 'Predikat' | 'Objek' | 'Keterangan';
 
@@ -46,6 +47,12 @@ export interface AffixEquation {
   root: string;
 }
 
+export interface ReadingPassage {
+  typeLabel: string;
+  title: string;
+  body: string;
+}
+
 export interface ExerciseItem {
   id: string;
   kind: ExerciseKind;
@@ -57,6 +64,7 @@ export interface ExerciseItem {
   maskedDisplay?: string;
   clozeSentence?: string;
   affixEquation?: AffixEquation;
+  readingPassage?: ReadingPassage;
   sentenceTokens?: string[];
   wrongTokenIndex?: number;
   isPassiveTransform?: boolean;

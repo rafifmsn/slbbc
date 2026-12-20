@@ -47,4 +47,17 @@ describe('Built static pages', () => {
     expect(html).toContain('mascot-404-zero.svg');
     assertNoBrokenLocalImages(html, '/404');
   });
+
+  it('belajar hub (/belajar) lists all 3 active modules without SIBI Dasar and builds all module routes', () => {
+    const hubHtml = readDistHtml('belajar/index.html');
+    expect(hubHtml).toContain('/belajar/bahasa');
+    expect(hubHtml).toContain('/belajar/numerasi');
+    expect(hubHtml).toContain('/belajar/pengetahuan');
+    expect(hubHtml).not.toContain('SIBI Dasar');
+    assertNoBrokenLocalImages(hubHtml, '/belajar');
+
+    expect(readDistHtml('belajar/bahasa/index.html')).toContain('Bahasa Indonesia');
+    expect(readDistHtml('belajar/numerasi/index.html')).toContain('Numerasi Dasar');
+    expect(readDistHtml('belajar/pengetahuan/index.html')).toContain('Pengetahuan Umum');
+  });
 });

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { TactileButton } from '../ui/TactileButton';
 import { ConcretePhoto } from './ConcretePhoto';
+import { ModuleEntryGate } from './ModuleEntryGate';
 import { SessionSummaryCard } from './SessionSummaryCard';
 import { SibiCameraPanel } from './SibiCameraPanel';
 import { TeacherSettingsModal } from './TeacherSettingsModal';
@@ -8,6 +9,8 @@ import { generateRound } from '../../lib/literacy/generator';
 import { loadMasteryMap, saveMasteryMap, updateMastery } from '../../lib/literacy/bkt';
 import { checkExerciseAnswer, revealMaskedLetter } from '../../lib/literacy/checkAnswer';
 import { buildDeterministicSummary } from '../../lib/literacy/summary';
+import { getLevelMeta, loadSavedLevel, saveLevel, type LearningLevel } from '../../lib/belajar/levels';
+import { getBahasaStudyBrief } from '../../data/literacy/study-briefs';
 import type {
   AnswerOutcome,
   ExerciseItem,
@@ -31,6 +34,7 @@ const MODE_OPTIONS: Array<{ value: ModeFilter; label: string }> = [
   { value: 'spok_order', label: 'Susun SPOK' },
   { value: 'eyd_baku', label: 'Detektif Kalimat' },
   { value: 'vocab_synonym', label: 'Kosakata' },
+  { value: 'reading_functional', label: 'Bacaan Fungsional' },
 ];
 
 const KIND_BADGE: Record<ExerciseKind, { label: string; className: string }> = {
@@ -39,6 +43,7 @@ const KIND_BADGE: Record<ExerciseKind, { label: string; className: string }> = {
   spok_order: { label: 'Susun SPOK', className: 'bg-brand-blue text-white' },
   eyd_baku: { label: 'Detektif Kalimat', className: 'bg-brand-orange text-white' },
   vocab_synonym: { label: 'Kosakata & Lawan Kata', className: 'bg-brand-green text-white' },
+  reading_functional: { label: 'Bacaan Fungsional', className: 'bg-brand-purple-dark text-white' },
 };
 
 const SPOK_SLOT_STYLES = [
@@ -55,13 +60,16 @@ function isFullscreenSupported(): boolean {
 }
 
 export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubProps) {
+  const [level, setLevel] = useState<LearningLevel>(() => loadSavedLevel());
   const [modeFilter, setModeFilter] = useState<ModeFilter>('mixed');
+  const [hasStarted, setHasStarted] = useState<boolean>(() => Boolean(initialExercises));
   const [mastery, setMastery] = useState<Record<string, MasteryRecord>>(() => loadMasteryMap());
   const [seed, setSeed] = useState<number>(() => Date.now());
   const [exercises, setExercises] = useState<ExerciseItem[]>(() =>
     initialExercises ??
     generateRound({
       mode: 'mixed',
+      level: loadSavedLevel(),
       mastery: loadMasteryMap(),
       count: roundSize,
       seed: Date.now(),
@@ -149,24 +157,33 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
     }
   }, []);
 
+  const handleLevelChange = useCallback((nextLevel: LearningLevel) => {
+    setLevel(nextLevel);
+    saveLevel(nextLevel);
+  }, []);
+
   const startNewRound = useCallback(
-    (nextMode: ModeFilter = modeFilter) => {
+    (nextMode: ModeFilter = modeFilter, nextLevel: LearningLevel = level) => {
       const nextSeed = seed + 97;
       const nextExercises = generateRound({
         mode: nextMode,
+        level: nextLevel,
         mastery,
         count: roundSize,
         seed: nextSeed,
       });
       setSeed(nextSeed);
+      setLevel(nextLevel);
+      saveLevel(nextLevel);
       setModeFilter(nextMode);
       setExercises(nextExercises);
       setCurrentIndex(0);
       setOutcomes([]);
       setShowSummary(false);
       setFeedback(null);
+      setHasStarted(true);
     },
-    [mastery, modeFilter, roundSize, seed],
+    [level, mastery, modeFilter, roundSize, seed],
   );
 
   const recordOutcome = useCallback(
@@ -389,6 +406,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
       } else if (
         (currentExercise.kind === 'eyd_baku' && detectiveStep === 'pick_fix') ||
         currentExercise.kind === 'vocab_synonym' ||
+        currentExercise.kind === 'reading_functional' ||
         (currentExercise.kind === 'rakit_imbuhan' && currentExercise.inputMode !== 'type')
       ) {
         const num = Number(event.key);
@@ -423,6 +441,25 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
   );
 
   const progressPercent = exercises.length > 0 ? Math.round((outcomes.length / exercises.length) * 100) : 0;
+  const levelMeta = getLevelMeta(level);
+  const studyBrief = useMemo(() => getBahasaStudyBrief(level, modeFilter), [level, modeFilter]);
+
+  if (!hasStarted) {
+    return (
+      <ModuleEntryGate
+        moduleTitle="Bahasa Indonesia & Literasi"
+        moduleSubtitle="Pilih level kemampuan dan topik latihan sebelum memulai ronde."
+        accentColor="purple"
+        level={level}
+        onLevelChange={handleLevelChange}
+        topics={MODE_OPTIONS}
+        selectedTopic={modeFilter}
+        onTopicChange={setModeFilter}
+        studyBrief={studyBrief}
+        onStart={() => startNewRound(modeFilter, level)}
+      />
+    );
+  }
 
   return (
     <div
@@ -430,14 +467,21 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
       className={`mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-8 ${isFullscreen ? 'min-h-screen bg-cream' : ''}`}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Pilih mode latihan">
+        <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Pilih mode latihan">
+          <button
+            type="button"
+            onClick={() => setHasStarted(false)}
+            className="rounded-xl border-2 border-ink/15 bg-cream px-3 py-1.5 font-display text-xs font-extrabold text-ink hover:border-brand-purple sm:text-sm"
+          >
+            &larr; {levelMeta.shortLabel}
+          </button>
           {MODE_OPTIONS.map((opt) => (
             <button
               key={opt.value}
               type="button"
               role="tab"
               aria-selected={modeFilter === opt.value}
-              onClick={() => startNewRound(opt.value)}
+              onClick={() => startNewRound(opt.value, level)}
               className={`rounded-xl border-2 px-3 py-1.5 font-display text-xs font-extrabold transition-colors sm:text-sm ${
                 modeFilter === opt.value
                   ? 'border-brand-purple-dark bg-brand-purple text-white'
@@ -497,7 +541,8 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
           summary={summary}
           exercises={exercises}
           outcomes={outcomes}
-          onRestart={() => startNewRound()}
+          onRestart={() => startNewRound(modeFilter, level)}
+          onChangeSetup={() => setHasStarted(false)}
         />
       ) : currentExercise ? (
         <article className="hc-card rounded-[2rem] border-2 border-ink/10 bg-white p-5 shadow-sm sm:p-8">
@@ -797,36 +842,54 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
               </div>
             ) : null}
 
-            {currentExercise.kind === 'vocab_synonym' ? (
-              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Pilihan jawaban">
-                {(currentExercise.choices ?? []).map((choice, idx) => {
-                  const isSelected = selectedChoice === choice;
-                  return (
-                    <button
-                      key={`${choice}-${idx}`}
-                      type="button"
-                      role="radio"
-                      aria-checked={isSelected}
-                      disabled={Boolean(feedback)}
-                      onClick={() => {
-                        inputMethodRef.current = 'click';
-                        setSelectedChoice(choice);
-                      }}
-                      className={`btn-tactile justify-start px-4 py-3.5 text-left text-base ${
-                        isSelected ? 'btn-tactile-primary' : 'btn-tactile-ghost'
-                      }`}
-                    >
-                      <span
-                        className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
-                          isSelected ? 'bg-white/20 text-white' : 'bg-cream-dark text-ink'
+            {currentExercise.kind === 'vocab_synonym' || currentExercise.kind === 'reading_functional' ? (
+              <div className="w-full space-y-4">
+                {currentExercise.readingPassage ? (
+                  <div className="rounded-2xl border-2 border-brand-purple/25 bg-cream p-4 text-left sm:p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-brand-purple/15 px-3 py-0.5 text-xs font-extrabold text-brand-purple-dark">
+                        {currentExercise.readingPassage.typeLabel}
+                      </span>
+                    </div>
+                    <h2 className="mt-2 font-display text-lg font-extrabold text-ink">
+                      {currentExercise.readingPassage.title}
+                    </h2>
+                    <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink sm:text-base">
+                      {currentExercise.readingPassage.body}
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Pilihan jawaban">
+                  {(currentExercise.choices ?? []).map((choice, idx) => {
+                    const isSelected = selectedChoice === choice;
+                    return (
+                      <button
+                        key={`${choice}-${idx}`}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        disabled={Boolean(feedback)}
+                        onClick={() => {
+                          inputMethodRef.current = 'click';
+                          setSelectedChoice(choice);
+                        }}
+                        className={`btn-tactile justify-start px-4 py-3.5 text-left text-base ${
+                          isSelected ? 'btn-tactile-primary' : 'btn-tactile-ghost'
                         }`}
                       >
-                        {idx + 1}
-                      </span>
-                      <span className="leading-snug">{choice}</span>
-                    </button>
-                  );
-                })}
+                        <span
+                          className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-extrabold ${
+                            isSelected ? 'bg-white/20 text-white' : 'bg-cream-dark text-ink'
+                          }`}
+                        >
+                          {idx + 1}
+                        </span>
+                        <span className="leading-snug">{choice}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             ) : null}
 
@@ -918,6 +981,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
                         placedTileIndices.length !== (currentExercise.choices?.length ?? 0)) ||
                       ((currentExercise.kind === 'eyd_baku' ||
                         currentExercise.kind === 'vocab_synonym' ||
+                        currentExercise.kind === 'reading_functional' ||
                         (currentExercise.kind === 'rakit_imbuhan' && currentExercise.inputMode !== 'type')) &&
                         !selectedChoice)
                     }

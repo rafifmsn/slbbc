@@ -48,15 +48,28 @@ export function formatSkillLabel(skillId: string): string {
   const [group, detail] = skillId.split(':');
   const groupLabels: Record<string, string> = {
     spelling: 'Ejaan Kata',
+    spell: 'Ejaan Kata',
+    affix: 'Rakit Imbuhan',
     spok: 'Susun SPOK',
     eyd: 'EYD & Imbuhan',
     vocab: 'Kosakata',
+    bacaan: 'Bacaan Fungsional',
+    num: 'Numerasi',
+    pengetahuan: 'Pengetahuan Umum',
   };
   const detailLabels: Record<string, string> = {
     grade3: 'Kelas 3',
     grade5: 'Kelas 5',
     kata_baku: 'Kata Baku',
     imbuhan: 'Imbuhan',
+    bilangan: 'Bilangan & Hitung',
+    uang: 'Uang & Belanja',
+    ukur: 'Ukur & Waktu',
+    bentuk: 'Bentuk & Data',
+    tubuh: 'Tubuh & Kesehatan',
+    alam: 'Alam & Sains',
+    sosial: 'Sosial & Lingkungan',
+    keselamatan: 'Keselamatan & Kemandirian',
   };
   const g = groupLabels[group] ?? group;
   const d = detailLabels[detail] ?? (detail ? detail.charAt(0).toUpperCase() + detail.slice(1) : '');
