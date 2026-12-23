@@ -18,6 +18,8 @@ If any prose summary in `docs/` ever differs from live code or `src/data/school.
 * Teachers: 10 teachers (90% S1+, 60% certified, 40% PNS/DPK); **6 out of 10 teachers are over age 55** (only 1 is under 35).
 * Facilities: 13 classrooms, 2 computer labs (listed as *rusak sedang*, 0 school-owned PCs in Dapodik), 3 libraries, dedicated internet, 2,200 VA PLN power.
 
+Last updated: December 2026
+
 ## 2. Field Survey Constraints and Pedagogical Scope
 
 * Renovation and short shifts: The school is undergoing renovation, splitting learning into two short morning shifts (07:00-09:30 and 10:00-12:00).

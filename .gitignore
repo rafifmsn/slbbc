@@ -17,3 +17,6 @@ Thumbs.db
 *.swo
 .vscode/
 .idea/
+
+# Reference research PDFs (local only)
+docs/papers/
