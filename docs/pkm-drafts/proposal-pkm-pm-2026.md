@@ -4,7 +4,7 @@
 > Sebagian angka lapangan (khususnya rincian jumlah siswa aktif per rombel Tunarungu dan Tunagrahita) masih menggunakan tanda `[PERLU KONFIRMASI MITRA]` karena mitra sedang dalam masa libur semester dan belum mengirimkan modul internal sekolah.
 > Agen atau kontributor tidak boleh menjadikan berkas ini sebagai sumber kebenaran teknis kode sumber; selalu rujuk kode aktual dan `src/data/school.json` untuk fakta implementasi aplikasi web.
 
-# PENGUATAN LITERASI VISUAL DAN BAHASA INDONESIA BAKU BERBASIS WEB LURING DAN BUKU PENDAMPING DI SLB B-C SUMBER BUDI
+# LANGKAH INKLUSI: MEDIA LITERASI VISUAL LURING TERINTEGRASI BUKU PENDAMPING PENGUAT BAHASA BAKU SISWA TUNARUNGU SLB B-C SUMBER BUDI
 
 **Catatan Metadata Konversi DOCX (Hapus bagian ini saat ekspor akhir ke template resmi PKM-PM 2026):**
 Bidang PKM: PKM Pengabdian kepada Masyarakat (PKM-PM).
@@ -33,7 +33,7 @@ Secara linguistik, peserta didik Tunarungu pengguna Bahasa Isyarat Indonesia (BI
 Arnawa, Geria dan Arsana (2022) membuktikan bahwa anak Tunarungu di Indonesia cenderung didominasi kosakata konkret, lemah dalam kata berimbuhan, sering membalik urutan predikat-subjek (non-SPOK), serta memiliki kecepatan baca efektif rendah sebesar 33,04 hingga 68,30 kata per menit.
 Analisis korpus 668 kata siswa Tunarungu oleh Septiani et al. (2024) mengonfirmasi dominasi kata benda (37,4%) dan kata kerja (22,4%) disertai kelangkaan ekstrem kata depan (1,2%) dan konjungsi (4,5%), selaras dengan temuan Irawati dan Waningyun (2026) terkait pelesapan imbuhan dan kata penghubung akibat transfer bahasa isyarat.
 
-Sebagai solusi tepat guna tanpa biaya langganan, tim menghadirkan ekosistem hibrida berupa **Hub Literasi Visual Luring (*Progressive Web App*)** di `https://slbbc.rafifmsn.com` yang dipadukan dengan **Buku Fisik Pendamping berkode QR**.
+Sebagai solusi tepat guna tanpa biaya langganan, tim menghadirkan program **Langkah Inklusi**, yakni ekosistem hibrida berupa **Hub Literasi Visual Luring (*Progressive Web App*)** di `https://slbbc.rafifmsn.com` yang terintegrasi dengan **Buku Fisik Pendamping berkode QR**.
 Pemanfaatan *Progressive Web App* (PWA) luring pada sekolah berketerbatasan jaringan di Indonesia terbukti meningkatkan akses belajar dari 46,2% menjadi 87,9% dengan 68,1% materi diakses tanpa internet (Mara, Surjono dan Yuniarti, 2026).
 
 ### 1.2 Rumusan Masalah

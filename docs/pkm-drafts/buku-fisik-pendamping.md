@@ -3,7 +3,7 @@
 > Dokumen ini adalah draf naskah cetak Buku Fisik Pendamping Literasi (target di bawah 20 halaman ukuran A5/B5) untuk menjembatani latihan visual konkret di atas kertas ke Hub Literasi Luring `https://slbbc.rafifmsn.com`.
 > Seluruh tautan `[QR -> ...]` diselaraskan dengan skema parameter URL aktif pada `src/lib/belajar/urlParams.ts`, namun naskah ini bukan sumber kebenaran kode; selalu rujuk kode aktual bila ada pembaruan rute.
 
-# BUKU PENDAMPING LITERASI VISUAL DAN ISYARAT SIBI (SLB B-C SUMBER BUDI)
+# BUKU PENDAMPING LANGKAH INKLUSI: LITERASI VISUAL DAN ISYARAT SIBI (SLB B-C SUMBER BUDI)
 
 **Spesifikasi Tata Letak Cetak (Untuk Tim Desain & Pracetak):**
 Format Buku: 16 Halaman (4 lembar cetak lipat, pas di bawah batas 20 halaman), ukuran A5 (14,8 x 21 cm) atau B5 (17,6 x 25 cm), kertas Art Carton/HVS 120 gsm agar tahan lama, jilid spiral/kawat tengah agar mudah dibuka datar di meja kelas.
@@ -14,7 +14,7 @@ Standar Kode QR: Ukuran cetak minimal 2,8 x 2,8 cm dengan zona kosong (*quiet zo
 ## HALAMAN 1: SAMPUL DEPAN
 
 **Judul Sampul:**
-**BUKU PENDAMPING LITERASI VISUAL**
+**LANGKAH INKLUSI: BUKU PENDAMPING LITERASI VISUAL**
 *Belajar Bahasa Indonesia Baku, Numerasi Dasar, dan Kemandirian Bersama SLB B-C Sumber Budi*
 
 **Elemen Visual Sampul:**

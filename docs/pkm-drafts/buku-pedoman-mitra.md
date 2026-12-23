@@ -4,7 +4,7 @@
 > Sebagian informasi operasional lapangan dapat berubah setelah validasi akhir bersama pihak sekolah.
 > Agen atau pengembang tidak boleh menjadikan berkas ini sebagai sumber kebenaran teknis kode; selalu verifikasi rute, pintasan, dan skema data pada kode aktual serta `docs/content-maintenance.md`.
 
-# BUKU PEDOMAN MITRA: PANDUAN OPERASIONAL DAN PEMELIHARAAN HUB LITERASI VISUAL SLB B-C SUMBER BUDI
+# BUKU PEDOMAN MITRA LANGKAH INKLUSI: PANDUAN OPERASIONAL DAN PEMELIHARAAN HUB LITERASI VISUAL SLB B-C SUMBER BUDI
 
 **Spesifikasi Tata Letak Cetak (Untuk Konversi DOCX/Canva/InDesign):**
 Ukuran Kertas: A5 (14,8 x 21 cm) atau B5 (17,6 x 25 cm), cetak berwarna, jilid laminasi doff.
@@ -23,7 +23,7 @@ Sementara itu, peserta didik Tunagrahita memerlukan tampilan yang tenang, huruf 
 
 ## 2. Solusi yang Diberikan: Ekosistem Belajar Hibrida
 
-Program PKM-PM menghadirkan dua perangkat yang saling melengkapi dan bebas biaya langganan bulanan:
+Program PKM-PM **Langkah Inklusi** menghadirkan dua perangkat yang saling melengkapi dan bebas biaya langganan bulanan:
 1. **Hub Literasi Visual Luring (`https://slbbc.rafifmsn.com`):** Aplikasi web statis (*Progressive Web App*) berisi profil sekolah, informasi SPMB Gratis, tiga modul latihan adaptif berjenjang **Level 1 (Dasar), Level 2 (Menengah), dan Level 3 (Lanjut)**, serta halaman **Rekap & Ekspor PPI** di `/belajar/rekap`.
 2. **Buku Fisik Pendamping berkode QR:** Buku latihan cetak ringkas berisi pemanasan visual konkret (kartu SPOK warna, bagan 26 huruf SIBI, pecahan uang Rupiah) yang setiap topiknya memuat kode QR menuju latihan digital yang sesuai.
 
