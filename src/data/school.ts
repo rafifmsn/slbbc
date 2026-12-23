@@ -54,6 +54,12 @@ export interface SchoolProfile {
   showFreeSchoolBadge: boolean;
   address: string;
   shortAddress: string;
+  postalAddress: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    addressCountry: string;
+  };
   locationHint: string;
   coordinates: { lat: number; lng: number };
   mapsUrl: string;
@@ -74,19 +80,6 @@ export interface SchoolProfile {
     badge: string;
     title: string;
     description: string;
-  };
-  stats: {
-    studentsTotal: number;
-    studentsMale: number;
-    studentsFemale: number;
-    classesTotal: number;
-    avgStudentsPerClass: number;
-    teachersTotal: number;
-    teachersS1Percent: string;
-    teachersCertifiedPercent: string;
-    classroomTvs: number;
-    classrooms: number;
-    libraries: number;
   };
   statCards: StatCardItem[];
   grades: GradeItem[];

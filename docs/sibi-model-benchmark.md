@@ -9,7 +9,7 @@ This document records the training configuration, feature pipeline, unseen-parti
 * **Feature Vector (88 dimensions):** 63 aspect-ratio-corrected, wrist-centered, palm-scale-normalized 3D MediaPipe landmarks + 15 rotation-invariant finger-curl cosines + 10 key fingertip/knuckle pairwise distances.
 * **Training Dataset:** `juanjodurillo/asl-hg` on Hugging Face (CC BY 4.0), participant-disjoint split (`train`: 16,066 detected hands across P1-P8; `test`: 3,769 detected hands across unseen P9-P10).
 * **Augmentation & Optimization:** 4x training augmentation (X-axis mirroring for left/right hands, Z-roll rotation +/-20 deg, X/Y scale jitter, Gaussian landmark noise), AdamW (`lr=3e-3`, `weight_decay=1e-3`), Dropout `0.2`, label smoothing `0.05`, CosineAnnealingLR for 60 epochs.
-* **Live Browser Runtime:** Lazy-loaded `@mediapipe/tasks-vision` `HandLandmarker` WASM (`numHands: 1`), `0.50` confidence threshold, 8-frame majority-vote smoothing window (minimum 4/8 agreement), and `700 ms` dwell timer before committing a letter.
+* **Live Browser Runtime:** Self-hosted `@mediapipe/tasks-vision` `HandLandmarker` WASM and `hand_landmarker.task` (`public/vendor/mediapipe/`, `numHands: 1`), `0.50` confidence threshold, 8-frame majority-vote smoothing window (minimum 4/8 agreement), and `700 ms` dwell timer before committing a letter.
 
 ## Unseen-Participant Validation (`juanjodurillo/asl-hg`, Best Epoch)
 

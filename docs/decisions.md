@@ -22,7 +22,7 @@ Self-hosting the variable **Lexend** typeface (`public/fonts/lexend-variable.ttf
 
 Browser `window.speechSynthesis` relies on OS speech packs that are often absent or disabled on Linux/Brave or unconfigured devices, causing silent failure.
 Self-hosting the MIT-licensed INT8 quantized Indonesian Piper voice (`okasi/piper-indonesian-news-tts-onnx-q8`, 15.75 MiB) alongside `onnxruntime-web` WASM (12.1 MiB) and `@diffusionstudio/piper-wasm` eSpeak-NG phonemizer (17.2 MiB data + 621 KB WASM) under `public/vendor/piper/` keeps every individual file safely under Cloudflare Workers Assets' 25 MiB per-file limit while delivering consistent, natural Indonesian audio across every OS and browser (with Web Speech API kept only as a fallback if WASM fails).
-Assets are lazy-loaded strictly on the first `Bacakan` click (zero bytes downloaded for users who never use audio), cached permanently in a dedicated `slbbc-piper-v1` Service Worker cache for offline reuse, and never auto-played on navigation so classroom TVs for Type B students stay silent unless requested.
+Assets are lazy-loaded strictly on the first `Bacakan` click (zero bytes downloaded for users who never use audio), cached permanently in persistent `CacheStorage` (`slbbc-piper-v1`) and in-RAM Emscripten buffers (`wasmBinary` + `getPreloadedPackage`), streamed sentence-by-sentence for low time-to-first-audio, and never auto-played on navigation so classroom TVs for Type B students stay silent unless requested.
 Spoiler-safe speech builders (`src/lib/belajar/tts.ts`) prevent reading hidden target `photoLabel` answers in spelling or identification prompts.
 
 ## Offline-First PWA & Self-Hosted MediaPipe Runtime
@@ -39,7 +39,7 @@ UI level selectors use plain capability labels (`Level 1 - Dasar`, `Level 2 - Me
 
 Sessions never require login or upfront student names.
 Each completed round across all 3 modules automatically writes a compact record (~250 bytes) to `localStorage` (`slbbc:v1:telemetry`) to support PKM-PM baseline vs. post-program aggregation by date.
-Teachers can optionally attach a student name (with local autocomplete) and print a single session (`@media print`) on `SessionSummaryCard`, or open `/belajar/rekap` to filter by date range and student name, view inline SVG trend/module charts, and export multi-sheet `.xlsx` (via a zero-dependency pure-TS OOXML builder) or UTF-8 BOM `.csv`.
+Teachers can optionally attach a student name (with local autocomplete) and print a single session (`@media print`) on `SessionSummaryCard`, or open `/belajar/rekap` to filter by optional start/end dates and student status (`Semua Sesi`, `Dengan Nama`, `Tanpa Nama (Anonim)`, or individual student), browse paginated 25-row history tables without DOM lag, view inline SVG trend/module charts, and export multi-sheet `.xlsx` (via a zero-dependency pure-TS OOXML builder) or UTF-8 BOM `.csv`.
 
 ## 88-Feature Static SIBI MLP & Omitting J/Z from Camera
 
