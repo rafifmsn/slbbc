@@ -1,46 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SCHOOL } from '../data/school';
+import BadgeAkreditasi from '../components/ui/BadgeAkreditasi.astro';
+import BadgeSekolahGratis from '../components/ui/BadgeSekolahGratis.astro';
+import { SCHOOL, type BrandAccentColor } from '../data/school';
 
-const steps = [
-  {
-    step: '01',
-    title: 'Konsultasi Awal via WhatsApp atau Kunjungan',
-    color: 'bg-brand-purple',
-    desc: `Hubungi pihak sekolah di ${SCHOOL.whatsappDisplay} atau datang langsung ke ${SCHOOL.shortAddress} untuk menanyakan ketersediaan rombel dan jadwal kunjungan.`,
-  },
-  {
-    step: '02',
-    title: 'Asesmen & Identifikasi Kebutuhan Belajar',
-    color: 'bg-brand-blue',
-    desc: 'Guru SLB melakukan observasi singkat bersama orang tua untuk memetakan jenjang (TKLB-SMALB) serta layanan yang tepat, yakni Tipe B (Tunarungu) atau Tipe C (Tunagrahita).',
-  },
-  {
-    step: '03',
-    title: 'Penyerahan Berkas & Verifikasi Kuota Gratis DKI',
-    color: 'bg-brand-green',
-    desc: `Lengkapi dokumen pendaftaran dan verifikasi penerima ${SCHOOL.freeSchoolProgram} (kuota ${SCHOOL.freeSchoolQuota} siswa sesuai ${SCHOOL.freeSchoolDecree}).`,
-  },
-  {
-    step: '04',
-    title: 'Penempatan Rombel Kecil & Mulai Belajar',
-    color: 'bg-brand-orange',
-    desc: `Siswa ditempatkan di rombongan belajar kecil (rata-rata ${SCHOOL.stats.avgStudentsPerClass} siswa per kelas) dengan pendampingan guru bersertifikasi dan media belajar visual.`,
-  },
-];
-
-const documents = [
-  'Fotokopi Kartu Keluarga (KK) dan Akta Kelahiran calon peserta didik',
-  'Fotokopi KTP orang tua atau wali',
-  'Pas foto terbaru calon peserta didik',
-  'Hasil pemeriksaan dokter/psikolog atau surat keterangan kebutuhan khusus (jika sudah ada)',
-  'Rapor atau surat pindah dari sekolah sebelumnya (khusus pendaftar pindahan atau jenjang lanjutan)',
-];
+const STEP_BG: Record<BrandAccentColor, string> = {
+  purple: 'bg-brand-purple',
+  blue: 'bg-brand-blue',
+  green: 'bg-brand-green',
+  orange: 'bg-brand-orange',
+};
 ---
 
 <BaseLayout
-  title="SPMB 2026/2027 Gratis | SLB B-C Sumber Budi Jakarta Selatan"
-  description="Informasi penerimaan peserta didik baru (SPMB) SLB B-C Sumber Budi (NPSN 20103058), Akreditasi A, Sekolah Swasta Gratis DKI Jakarta 2026/2027."
+  title={`SPMB ${SCHOOL.academicYear} Gratis | ${SCHOOL.name} Jakarta Selatan`}
+  description={`Informasi penerimaan peserta didik baru (SPMB) ${SCHOOL.name} (NPSN ${SCHOOL.npsn}), ${SCHOOL.accreditation}, ${SCHOOL.freeSchoolProgram}.`}
   currentPath="/spmb"
 >
   <section class="px-4 pb-12 pt-10 sm:px-6 lg:pt-14">
@@ -48,15 +22,9 @@ const documents = [
       <div class="hc-card relative overflow-hidden rounded-[2.25rem] bg-brand-purple px-6 py-10 text-white sm:px-12 sm:py-14">
         <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div class="space-y-5 lg:col-span-8">
-            <img
-              src="/svg/badge-sekolah-gratis.svg"
-              alt="Stempel Sekolah Swasta Gratis DKI Jakarta 2026/2027"
-              width="280"
-              height="84"
-              class="h-16 w-auto sm:h-20"
-            />
+            <BadgeSekolahGratis class="h-16 w-auto sm:h-20" />
             <h1 class="font-display text-3xl font-extrabold leading-tight sm:text-5xl">
-              SPMB SLB B-C Sumber Budi Tahun Ajaran 2026/2027
+              SPMB {SCHOOL.name} Tahun Ajaran {SCHOOL.academicYear}
             </h1>
             <p class="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
               Resmi terdaftar dalam <strong>{SCHOOL.freeSchoolProgram}</strong> ({SCHOOL.freeSchoolDecree}) dengan kuota {SCHOOL.freeSchoolQuota} peserta didik, berstatus <strong>{SCHOOL.accreditation}</strong> (NPSN {SCHOOL.npsn}).
@@ -70,7 +38,7 @@ const documents = [
               >
                 <span>Daftar &amp; Konsultasi via WhatsApp</span>
               </a>
-              <a href="https://disdik.jakarta.go.id/spmbslb" target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-ghost px-6 py-3.5 text-base">
+              <a href={SCHOOL.freeSchoolPortalUrl} target="_blank" rel="noopener noreferrer" class="btn-tactile btn-tactile-ghost px-6 py-3.5 text-base">
                 <span>Portal SPMB SLB DKI Jakarta</span>
               </a>
             </div>
@@ -78,13 +46,7 @@ const documents = [
 
           <div class="flex items-center justify-center lg:col-span-4">
             <div class="relative flex h-44 w-44 items-center justify-center rounded-full bg-white/12 sm:h-56 sm:w-56">
-              <img
-                src="/svg/badge-akreditasi-a.svg"
-                alt="Akreditasi A BAN-PDM 2025 sampai 2030"
-                width="208"
-                height="208"
-                class="h-40 w-40 rotate-6 drop-shadow-lg sm:h-52 sm:w-52"
-              />
+              <BadgeAkreditasi class="h-40 w-40 rotate-6 drop-shadow-lg sm:h-52 sm:w-52" />
               <img
                 src="/svg/glyph-sparkle.svg"
                 alt=""
@@ -147,14 +109,14 @@ const documents = [
           Alur Pendaftaran
         </p>
         <h2 class="mt-2 font-display text-3xl font-extrabold text-ink sm:text-4xl">
-          4 Langkah Mudah Mendaftar di Sumber Budi
+          {SCHOOL.spmb.steps.length} Langkah Mudah Mendaftar di Sumber Budi
         </h2>
       </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {steps.map((item) => (
+        {SCHOOL.spmb.steps.map((item) => (
           <article class="hc-card flex flex-col rounded-3xl border-2 border-ink/10 bg-white p-6">
-            <span class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl font-display text-lg font-extrabold text-white ${item.color}`}>
+            <span class={`inline-flex h-11 w-11 items-center justify-center rounded-2xl font-display text-lg font-extrabold text-white ${STEP_BG[item.color] ?? STEP_BG.purple}`}>
               {item.step}
             </span>
             <h3 class="mt-4 font-display text-lg font-extrabold leading-snug text-ink">{item.title}</h3>
@@ -175,7 +137,7 @@ const documents = [
           Jika ada dokumen asesmen yang belum lengkap, orang tua tetap dipersilakan berkonsultasi terlebih dahulu bersama guru kami.
         </p>
         <ul class="mt-5 space-y-3">
-          {documents.map((doc) => (
+          {SCHOOL.spmb.documents.map((doc) => (
             <li class="flex items-start gap-3 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-ink sm:text-base">
               <img src="/svg/glyph-clover.svg" alt="" width="20" height="20" class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
               <span>{doc}</span>

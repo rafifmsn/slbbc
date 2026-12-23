@@ -30,7 +30,7 @@ import { LEARNING_MODULES } from '../data/modules';
             }`}
           >
             <div>
-              <div class="mb-5 flex items-start justify-between gap-4">
+              <div class="mb-5">
                 <img
                   src={mod.svgUrl}
                   alt={mod.title}
@@ -38,15 +38,6 @@ import { LEARNING_MODULES } from '../data/modules';
                   height="120"
                   class="h-24 w-32 rounded-2xl border border-ink/10 object-cover"
                 />
-                <span
-                  class={`rounded-full px-3.5 py-1 text-xs font-extrabold ${
-                    isActive
-                      ? 'bg-brand-green/15 text-brand-green-dark'
-                      : 'bg-cream-dark text-ink-muted'
-                  }`}
-                >
-                  {mod.badge}
-                </span>
               </div>
 
               <h2 class="font-display text-2xl font-extrabold text-ink">
@@ -94,28 +85,21 @@ import { LEARNING_MODULES } from '../data/modules';
       })}
     </div>
 
-    <footer class="mt-12 rounded-2xl border border-ink/10 bg-white/80 px-5 py-4 text-xs font-medium text-ink-muted sm:text-sm">
-      <p>
-        Simbol visual AAC pada modul literasi menggunakan{' '}
-        <a
-          href="https://mulberrysymbols.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold text-brand-purple-dark underline hover:text-ink"
-        >
-          Mulberry Symbols
-        </a>{' '}
-        (lisensi{' '}
-        <a
-          href="https://creativecommons.org/licenses/by-sa/2.0/uk/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold underline hover:text-ink"
-        >
-          CC BY-SA 2.0 UK
-        </a>
-        ).
-      </p>
-    </footer>
+    <div class="hc-card mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border-2 border-ink/10 bg-white px-6 py-5 sm:flex-row sm:items-center">
+      <div>
+        <p class="font-display text-base font-extrabold text-ink">
+          Rekap Latihan &amp; Ekspor PPI (Lokal)
+        </p>
+        <p class="mt-0.5 text-sm font-medium text-ink-muted">
+          Pantau riwayat skor sesi di perangkat ini, filter berdasarkan tanggal atau nama siswa, dan ekspor ke Excel/CSV.
+        </p>
+      </div>
+      <a
+        href="/belajar/rekap"
+        class="btn-tactile btn-tactile-ghost shrink-0 px-5 py-2.5 text-sm"
+      >
+        <span>Buka Rekap Guru</span>
+      </a>
+    </div>
   </section>
 </BaseLayout>

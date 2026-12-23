@@ -1,9 +1,20 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Lexend";
+  src: url("/fonts/lexend-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Lexend", system-ui, -apple-system, sans-serif;
+  --font-sans: "Lexend", system-ui, -apple-system, sans-serif;
+  --font-mono: "Lexend", system-ui, -apple-system, sans-serif;
+
+  --font-weight-bold: 600;
+  --font-weight-extrabold: 700;
 
   --color-cream: #FDF8EC;
   --color-cream-dark: #F3EBD6;
@@ -32,6 +43,8 @@
     color: var(--color-ink);
     scroll-behavior: smooth;
     font-size: 16px;
+    letter-spacing: -0.01em;
+    font-optical-sizing: auto;
   }
 
   html[data-font-scale="large"] {
@@ -82,6 +95,14 @@
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  h2, h3 {
+    letter-spacing: -0.02em;
+  }
 }
 
 .btn-tactile {
@@ -90,7 +111,8 @@
   justify-content: center;
   gap: 0.5rem;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   border-radius: 1rem;
   border-width: 2px;
   border-style: solid;
@@ -177,4 +199,22 @@
 
 .scallop-mask {
   clip-path: url(#sumber-budi-scallop-clip);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .hc-card {
+    box-shadow: none !important;
+    border: 1px solid #D4D4D8 !important;
+  }
 }

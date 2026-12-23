@@ -4,12 +4,16 @@ import { ConcretePhoto } from './ConcretePhoto';
 import { ModuleEntryGate } from './ModuleEntryGate';
 import { SessionSummaryCard } from './SessionSummaryCard';
 import { SibiCameraPanel } from './SibiCameraPanel';
+import { SpeakButton } from './SpeakButton';
 import { TeacherSettingsModal } from './TeacherSettingsModal';
 import { generateRound } from '../../lib/literacy/generator';
 import { loadMasteryMap, saveMasteryMap, updateMastery } from '../../lib/literacy/bkt';
 import { checkExerciseAnswer, revealMaskedLetter } from '../../lib/literacy/checkAnswer';
 import { buildDeterministicSummary } from '../../lib/literacy/summary';
 import { getLevelMeta, loadSavedLevel, saveLevel, type LearningLevel } from '../../lib/belajar/levels';
+import { readBahasaQuery } from '../../lib/belajar/urlParams';
+import { buildBahasaSpeechText } from '../../lib/belajar/tts';
+import { recordTelemetrySession } from '../../lib/belajar/telemetry';
 import { getBahasaStudyBrief } from '../../data/literacy/study-briefs';
 import type {
   AnswerOutcome,
@@ -60,18 +64,25 @@ function isFullscreenSupported(): boolean {
 }
 
 export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubProps) {
-  const [level, setLevel] = useState<LearningLevel>(() => loadSavedLevel());
-  const [modeFilter, setModeFilter] = useState<ModeFilter>('mixed');
-  const [hasStarted, setHasStarted] = useState<boolean>(() => Boolean(initialExercises));
+  const initialQuery = useMemo(() => (initialExercises ? null : readBahasaQuery()), [initialExercises]);
+  const effectiveRoundSize = initialQuery?.count ?? roundSize;
+  const initialLevel: LearningLevel = initialQuery?.level ?? loadSavedLevel();
+  const initialMode: ModeFilter = initialQuery?.topic ?? 'mixed';
+
+  const [level, setLevel] = useState<LearningLevel>(initialLevel);
+  const [modeFilter, setModeFilter] = useState<ModeFilter>(initialMode);
+  const [hasStarted, setHasStarted] = useState<boolean>(
+    () => Boolean(initialExercises) || Boolean(initialQuery?.autostart),
+  );
   const [mastery, setMastery] = useState<Record<string, MasteryRecord>>(() => loadMasteryMap());
   const [seed, setSeed] = useState<number>(() => Date.now());
   const [exercises, setExercises] = useState<ExerciseItem[]>(() =>
     initialExercises ??
     generateRound({
-      mode: 'mixed',
-      level: loadSavedLevel(),
+      mode: initialMode,
+      level: initialLevel,
       mastery: loadMasteryMap(),
-      count: roundSize,
+      count: effectiveRoundSize,
       seed: Date.now(),
     }),
   );
@@ -87,7 +98,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
   const [hintsUsed, setHintsUsed] = useState(0);
   const [revealedMask, setRevealedMask] = useState('');
   const [feedback, setFeedback] = useState<{ status: 'correct' | 'wrong' | 'skipped'; message: string } | null>(null);
-  const [sibiEnabled, setSibiEnabled] = useState(false);
+  const [sibiEnabled, setSibiEnabled] = useState<boolean>(() => Boolean(initialQuery?.sibi));
   const [sibiNotice, setSibiNotice] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -169,7 +180,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
         mode: nextMode,
         level: nextLevel,
         mastery,
-        count: roundSize,
+        count: effectiveRoundSize,
         seed: nextSeed,
       });
       setSeed(nextSeed);
@@ -183,7 +194,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
       setFeedback(null);
       setHasStarted(true);
     },
-    [level, mastery, modeFilter, roundSize, seed],
+    [effectiveRoundSize, level, mastery, modeFilter, seed],
   );
 
   const recordOutcome = useCallback(
@@ -440,6 +451,27 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
     [isFinished, outcomes, seed],
   );
 
+  useEffect(() => {
+    if (!isFinished || !summary) return;
+    recordTelemetrySession({
+      summary,
+      outcomes,
+      module: 'bahasa',
+      level,
+      topic: modeFilter,
+    });
+  }, [isFinished, level, modeFilter, outcomes, summary]);
+
+  const speechText = useMemo(
+    () =>
+      currentExercise
+        ? buildBahasaSpeechText(currentExercise, {
+            includeDetectiveChoices: detectiveStep === 'pick_fix',
+          })
+        : '',
+    [currentExercise, detectiveStep],
+  );
+
   const progressPercent = exercises.length > 0 ? Math.round((outcomes.length / exercises.length) * 100) : 0;
   const levelMeta = getLevelMeta(level);
   const studyBrief = useMemo(() => getBahasaStudyBrief(level, modeFilter), [level, modeFilter]);
@@ -518,7 +550,7 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
             type="button"
             onClick={() => setSettingsOpen(true)}
             aria-label="Pengaturan Guru"
-            title="Pengaturan Guru (Opsional AI)"
+            title="Pengaturan Guru"
             className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-ink/15 bg-white text-ink/75 hover:border-brand-purple hover:text-brand-purple"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -541,6 +573,8 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
           summary={summary}
           exercises={exercises}
           outcomes={outcomes}
+          moduleId="bahasa"
+          level={level}
           onRestart={() => startNewRound(modeFilter, level)}
           onChangeSetup={() => setHasStarted(false)}
         />
@@ -559,9 +593,12 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
             ) : null}
 
             <div className="flex w-full flex-col items-center space-y-4 text-center">
-              <span className={`rounded-full px-3.5 py-1 font-display text-xs font-extrabold ${KIND_BADGE[currentExercise.kind].className}`}>
-                {KIND_BADGE[currentExercise.kind].label}
-              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className={`rounded-full px-3.5 py-1 font-display text-xs font-extrabold ${KIND_BADGE[currentExercise.kind].className}`}>
+                  {KIND_BADGE[currentExercise.kind].label}
+                </span>
+                <SpeakButton text={speechText} />
+              </div>
 
               <h1 className="font-display text-xl font-extrabold leading-snug text-ink sm:text-2xl">
                 {currentExercise.promptText}
@@ -1000,18 +1037,20 @@ export function LiteracyHub({ initialExercises, roundSize = 10 }: LiteracyHubPro
         </article>
       ) : null}
 
-      <p className="mt-6 text-center text-xs font-medium text-ink-muted">
-        Simbol visual AAC:{' '}
-        <a
-          href="https://mulberrysymbols.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-bold underline hover:text-ink"
-        >
-          Mulberry Symbols
-        </a>{' '}
-        (CC BY-SA 2.0 UK).
-      </p>
+      {!isFinished && currentExercise?.photoUrl?.startsWith('/symbols/mulberry/') ? (
+        <p className="mt-6 text-center text-xs font-medium text-ink-muted">
+          Simbol visual AAC:{' '}
+          <a
+            href="https://mulberrysymbols.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline hover:text-ink"
+          >
+            Mulberry Symbols
+          </a>{' '}
+          (CC BY-SA 2.0 UK).
+        </p>
+      ) : null}
 
       <TeacherSettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
     </div>

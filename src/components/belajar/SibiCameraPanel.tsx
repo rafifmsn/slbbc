@@ -33,20 +33,17 @@ interface HandLandmarkerLike {
 }
 
 async function loadMediaPipeLandmarker(): Promise<HandLandmarkerLike> {
-  const visionUrl = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/+esm';
+  const visionUrl = '/vendor/mediapipe/vision_bundle.mjs';
   const vision = (await import(/* @vite-ignore */ visionUrl)) as {
     FilesetResolver: { forVisionTasks(wasmPath: string): Promise<unknown> };
     HandLandmarker: {
       createFromOptions(fileset: unknown, options: Record<string, unknown>): Promise<HandLandmarkerLike>;
     };
   };
-  const fileset = await vision.FilesetResolver.forVisionTasks(
-    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm',
-  );
+  const fileset = await vision.FilesetResolver.forVisionTasks('/vendor/mediapipe/wasm');
   return vision.HandLandmarker.createFromOptions(fileset, {
     baseOptions: {
-      modelAssetPath:
-        'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',
+      modelAssetPath: '/vendor/mediapipe/hand_landmarker.task',
       delegate: 'GPU',
     },
     runningMode: 'VIDEO',
@@ -243,7 +240,7 @@ export function SibiCameraPanel({
       } catch {
         if (active) {
           setStatus('error');
-          onFallbackToKeyboard('Model deteksi tangan SIBI gagal dimuat (butuh koneksi untuk pertama kali). Dialihkan ke mode keyboard.');
+          onFallbackToKeyboard('Model deteksi tangan SIBI gagal dimuat. Dialihkan ke mode keyboard.');
         }
       }
     }

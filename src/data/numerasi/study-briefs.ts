@@ -3,37 +3,54 @@ import type { LearningLevel } from '../../lib/belajar/levels';
 import type { NumerasiTopic } from '../../lib/numerasi/types';
 
 export function getNumerasiStudyBrief(level: LearningLevel, topic: NumerasiTopic): StudyBrief {
+  if (topic === 'bilangan') {
+    if (level === 'dasar') {
+      return {
+        title: 'Bilangan & Hitung Dasar',
+        summary: 'Hitung jumlah titik konkret, penjumlahan ringan sampai 10, dan urutan angka.',
+        preview: { type: 'counters', a: 3, b: 2, result: '5' },
+      };
+    }
+    if (level === 'sdlb') {
+      return {
+        title: 'Nilai Tempat & Operasi sampai 50',
+        summary: 'Tentukan puluhan-satuan serta hitung penjumlahan dan pengurangan sampai 50.',
+        preview: {
+          type: 'mix',
+          chips: [
+            { label: 'Nilai Tempat', sample: '47 = 4 puluhan + 7' },
+            { label: 'Tambah', sample: '24 + 13 = 37' },
+            { label: 'Kurang', sample: '42 - 15 = 27' },
+          ],
+        },
+      };
+    }
+    return {
+      title: 'Perkalian, Pembagian & Pecahan',
+      summary: 'Latihan kali-bagi (2-12), penjumlahan pecahan berpenyebut sama, dan hitung cepat.',
+      preview: { type: 'fraction', n1: 2, n2: 3, den: 6 },
+    };
+  }
+
   if (topic === 'uang') {
     if (level === 'dasar') {
       return {
         title: 'Mengenal Uang Rupiah',
-        summary: 'Kenali pecahan koin dan uang kertas Rupiah dengan membaca angka nominalnya.',
-        examples: [
-          { label: 'Koin', visual: 'Rp500 & Rp1.000', note: 'Uang logam untuk belanja kecil' },
-          { label: 'Kertas Kecil', visual: 'Rp2.000 & Rp5.000', note: 'Perhatikan jumlah angka nol (3 nol = ribu)' },
-          { label: 'Kertas Sedang', visual: 'Rp10.000', note: 'Sepuluh ribu rupiah' },
-        ],
+        summary: 'Kenali nilai uang logam dan kertas Rupiah dari angka nominalnya.',
+        preview: { type: 'rupiah', bills: ['Rp1.000', 'Rp5.000'], result: 'Baca nominalnya' },
       };
     }
     if (level === 'sdlb') {
       return {
         title: 'Menjumlahkan Uang Rupiah',
-        summary: 'Jumlahkan beberapa lembar uang Rupiah dari nominal terbesar ke terkecil.',
-        examples: [
-          { label: 'Contoh 1', visual: 'Rp5.000 + Rp5.000 = Rp10.000', note: 'Dua lembar 5 ribu = 10 ribu' },
-          { label: 'Contoh 2', visual: 'Rp10.000 + Rp2.000 = Rp12.000', note: 'Gabungkan ribuan dengan ribuan' },
-          { label: 'Contoh 3', visual: 'Rp20.000 + Rp10.000 = Rp30.000', note: 'Cek ulang jumlah angka nol' },
-        ],
+        summary: 'Hitung total beberapa pecahan uang Rupiah dari nominal terbesar ke terkecil.',
+        preview: { type: 'rupiah', bills: ['Rp10.000', 'Rp5.000'], result: 'Rp15.000' },
       };
     }
     return {
       title: 'Belanja, Kembalian, Diskon & Untung-Rugi',
-      summary: 'Terapkan hitung uang dalam jual beli sehari-hari: kembalian, potongan harga, dan laba/rugi.',
-      examples: [
-        { label: 'Kembalian', visual: 'Bayar - Total Belanja', note: 'Rp20.000 - Rp13.000 = Rp7.000' },
-        { label: 'Diskon 50%', visual: 'Setengah Harga', note: 'Diskon 50% dari Rp40.000 = Rp20.000' },
-        { label: 'Untung / Rugi', visual: 'Jual > Beli = Untung', note: 'Jika harga jual lebih rendah = Rugi' },
-      ],
+      summary: 'Hitung uang kembalian belanja, potongan diskon, dan selisih untung atau rugi.',
+      preview: { type: 'rupiah', bills: ['Rp20.000 - Rp13.000'], result: 'Kembali Rp7.000' },
     };
   }
 
@@ -41,33 +58,29 @@ export function getNumerasiStudyBrief(level: LearningLevel, topic: NumerasiTopic
     if (level === 'dasar') {
       return {
         title: 'Membandingkan Ukuran',
-        summary: 'Amati dua gambar benda dan bandingkan mana yang lebih panjang, tinggi, atau besar.',
-        examples: [
-          { label: 'Panjang', visual: 'Panjang vs Pendek', note: 'Lihat ujung garis yang lebih jauh' },
-          { label: 'Tinggi', visual: 'Tinggi vs Rendah', note: 'Lihat puncak menara yang lebih atas' },
-          { label: 'Ukuran', visual: 'Besar vs Kecil', note: 'Bandingkan luas lingkaran benda' },
-        ],
+        summary: 'Bandingkan dua benda secara visual: panjang-pendek, tinggi-rendah, besar-kecil.',
+        preview: {
+          type: 'shapes',
+          labels: ['Panjang vs Pendek', 'Tinggi vs Rendah', 'Besar vs Kecil'],
+        },
       };
     }
     if (level === 'sdlb') {
       return {
         title: 'Jam Analog, Hari & Bulan',
-        summary: 'Baca jam analog (jarum pendek = jam, jarum panjang = menit) serta urutan hari dan bulan.',
-        examples: [
-          { label: 'Tepat (.00)', visual: 'Jarum panjang di 12', note: 'Contoh: pukul 08.00' },
-          { label: 'Setengah (.30)', visual: 'Jarum panjang di 6', note: '30 menit setelah jam dimulai' },
-          { label: 'Urutan Hari', visual: 'Senin -> Selasa -> Rabu', note: '7 hari dalam 1 minggu' },
-        ],
+        summary: 'Baca posisi jarum jam pendek dan panjang serta urutan hari dan bulan.',
+        preview: { type: 'clock', hours: 7, minutes: 30, caption: 'Pukul 07.30 (jarum panjang di angka 6)' },
       };
     }
     return {
       title: 'Satuan Berat, Volume & Lama Waktu',
-      summary: 'Konversi satuan baku (kg ke gram, liter ke ml) serta menghitung waktu selesai kegiatan.',
-      examples: [
-        { label: 'Berat', visual: '1 kg = 1.000 gram', note: '2 kg 500 g = 2.500 gram' },
-        { label: 'Volume', visual: '1 liter = 1.000 ml', note: '3 liter = 3.000 ml' },
-        { label: 'Lama Waktu', visual: '08.00 + 2 jam = 10.00', note: 'Tambahkan jam dan menitnya' },
-      ],
+      summary: 'Konversi kg-gram dan liter-ml serta menghitung jam selesai kegiatan.',
+      preview: {
+        type: 'clock',
+        hours: 9,
+        minutes: 0,
+        caption: '09.00 + 2 jam = 11.00 · 1 kg = 1.000 gram',
+      },
     };
   }
 
@@ -75,67 +88,71 @@ export function getNumerasiStudyBrief(level: LearningLevel, topic: NumerasiTopic
     if (level === 'dasar') {
       return {
         title: 'Mengenal Bangun Ruang Dasar',
-        summary: 'Kenali tiga bangun ruang yang sering ditemui sehari-hari: kubus, balok, dan bola.',
-        examples: [
-          { label: 'Kubus', visual: 'Kotak sama sisi', note: 'Seperti dadu atau rubik' },
-          { label: 'Balok', visual: 'Kotak memanjang', note: 'Seperti kotak sepatu atau buku tebal' },
-          { label: 'Bola', visual: 'Bulat penuh', note: 'Seperti bola basket atau kelereng' },
-        ],
+        summary: 'Kenali bentuk kubus, balok, dan bola dari gambar 3D.',
+        preview: { type: 'shapes', labels: ['Kubus', 'Balok', 'Bola'] },
       };
     }
     if (level === 'sdlb') {
       return {
         title: 'Bangun Datar, Ruang & Tabel Data',
-        summary: 'Kenali persegi, segitiga, lingkaran, tabung, kerucut, serta cara membaca tabel sederhana.',
-        examples: [
-          { label: 'Segitiga', visual: '3 sisi & 3 sudut', note: 'Bentuk seperti atap rumah' },
-          { label: 'Tabung', visual: 'Alas & tutup bulat', note: 'Seperti kaleng minuman' },
-          { label: 'Tabel', visual: 'Bandingkan angka kolom', note: 'Cari angka paling besar/kecil' },
-        ],
+        summary: 'Kenali nama bangun datar/ruang dan bandingkan angka pada tabel buah.',
+        preview: {
+          type: 'shapes',
+          labels: ['Persegi', 'Segitiga', 'Lingkaran', 'Tabung', 'Tabel Data'],
+        },
       };
     }
     return {
       title: 'Keliling, Luas & Daftar Harga',
-      summary: 'Hitung keliling dan luas persegi/persegi panjang, serta bandingkan harga pada tabel belanja.',
-      examples: [
-        { label: 'Keliling', visual: '2 x (panjang + lebar)', note: 'Jumlah seluruh sisi luar (cm)' },
-        { label: 'Luas', visual: 'panjang x lebar', note: 'Isi bagian dalam bangun (cm²)' },
-        { label: 'Tabel Harga', visual: 'Murah vs Mahal', note: 'Bandingkan nominal Rupiah per barang' },
-      ],
+      summary: 'Hitung keliling/luas persegi & persegi panjang serta bandingkan daftar harga.',
+      preview: {
+        type: 'shapes',
+        labels: ['Persegi', 'Persegi Panjang', 'Daftar Harga'],
+        formula: 'Luas = p x l · Keliling = 2 x (p + l)',
+      },
     };
   }
 
   if (level === 'dasar') {
     return {
-      title: 'Numerasi Dasar (Matrikulasi)',
-      summary: 'Berhitung benda konkret 1-20, penjumlahan sampai 10, mengenal uang Rupiah, perbandingan ukuran, dan bangun ruang.',
-      examples: [
-        { label: 'Hitung', visual: '3 + 4 = 7', note: 'Hitung lingkaran secara visual' },
-        { label: 'Uang', visual: 'Rp1.000 - Rp10.000', note: 'Kenali angka nominalnya' },
-        { label: 'Bentuk', visual: 'Kubus, Balok, Bola', note: 'Bangun ruang di sekitar kita' },
-      ],
+      title: 'Semua Topik - Level 1',
+      summary: 'Campuran hitung lingkaran 1-18, uang Rupiah dasar, perbandingan ukuran, dan bangun ruang.',
+      preview: {
+        type: 'mix',
+        chips: [
+          { label: 'Bilangan', sample: '3 + 4 = 7' },
+          { label: 'Uang', sample: 'Rp500 - Rp10.000' },
+          { label: 'Bentuk', sample: 'Kubus, Balok, Bola' },
+        ],
+      },
     };
   }
 
   if (level === 'smplb') {
     return {
-      title: 'Numerasi SMPLB / SMALB',
-      summary: 'Operasi hitung lanjut, perkalian/pembagian, pecahan, transaksi kembalian & diskon, keliling/luas, dan satuan berat/volume.',
-      examples: [
-        { label: 'Pecahan', visual: '2/6 + 3/6 = 5/6', note: 'Jumlahkan pembilang saat penyebut sama' },
-        { label: 'Diskon', visual: 'Rp40.000 - 25% = Rp30.000', note: 'Potongan 25% adalah seperempat harga' },
-        { label: 'Luas', visual: '6 cm x 4 cm = 24 cm²', note: 'Panjang dikali lebar' },
-      ],
+      title: 'Semua Topik - Level 3',
+      summary: 'Campuran kali-bagi, pecahan, kembalian & diskon, konversi satuan, dan keliling/luas.',
+      preview: {
+        type: 'mix',
+        chips: [
+          { label: 'Pecahan', sample: '2/6 + 3/6 = 5/6' },
+          { label: 'Diskon', sample: 'Rp40.000 - 25%' },
+          { label: 'Luas', sample: '6 cm x 4 cm = 24 cm²' },
+        ],
+      },
     };
   }
 
   return {
-    title: 'Numerasi SDLB',
-    summary: 'Nilai tempat puluhan-satuan, penjumlahan & pengurangan sampai 50, total uang Rupiah, jam analog, bangun datar, dan tabel.',
-    examples: [
-      { label: 'Nilai Tempat', visual: '47 = 4 puluhan + 7 satuan', note: 'Kiri puluhan, kanan satuan' },
-      { label: 'Uang', visual: 'Rp10.000 + Rp5.000 = Rp15.000', note: 'Jumlahkan pecahan uang' },
-      { label: 'Jam', visual: 'Jarum pendek = Jam', note: 'Jarum panjang di 6 = 30 menit' },
-    ],
+    title: 'Semua Topik - Level 2',
+    summary: 'Campuran nilai tempat, hitung sampai 50, total Rupiah, jam analog, bangun, dan tabel.',
+    preview: {
+      type: 'mix',
+      chips: [
+        { label: 'Nilai Tempat', sample: '47 = 40 + 7' },
+        { label: 'Uang', sample: 'Rp10.000 + Rp5.000' },
+        { label: 'Jam', sample: 'Pukul 07.30' },
+      ],
+    },
   };
 }

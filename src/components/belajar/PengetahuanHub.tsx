@@ -3,10 +3,14 @@ import { TactileButton } from '../ui/TactileButton';
 import { ConcretePhoto } from './ConcretePhoto';
 import { ModuleEntryGate } from './ModuleEntryGate';
 import { SessionSummaryCard } from './SessionSummaryCard';
+import { SpeakButton } from './SpeakButton';
 import { TeacherSettingsModal } from './TeacherSettingsModal';
 import { generatePengetahuanRound } from '../../lib/pengetahuan/generator';
 import { getPengetahuanStudyBrief } from '../../data/pengetahuan/study-briefs';
 import { getLevelMeta, loadSavedLevel, saveLevel, type LearningLevel } from '../../lib/belajar/levels';
+import { readPengetahuanQuery } from '../../lib/belajar/urlParams';
+import { buildPengetahuanSpeechText } from '../../lib/belajar/tts';
+import { recordTelemetrySession } from '../../lib/belajar/telemetry';
 import { buildDeterministicSummary } from '../../lib/literacy/summary';
 import type { AnswerOutcome, ExerciseItem } from '../../lib/literacy/types';
 import type {
@@ -56,16 +60,23 @@ function toSummaryExercises(items: PengetahuanExercise[]): ExerciseItem[] {
 }
 
 export function PengetahuanHub({ initialExercises, roundSize = 10 }: PengetahuanHubProps) {
-  const [level, setLevel] = useState<LearningLevel>(() => loadSavedLevel());
-  const [topic, setTopic] = useState<PengetahuanTopic>('mixed');
-  const [hasStarted, setHasStarted] = useState<boolean>(() => Boolean(initialExercises));
+  const initialQuery = useMemo(() => (initialExercises ? null : readPengetahuanQuery()), [initialExercises]);
+  const effectiveRoundSize = initialQuery?.count ?? roundSize;
+  const initialLevel: LearningLevel = initialQuery?.level ?? loadSavedLevel();
+  const initialTopic: PengetahuanTopic = initialQuery?.topic ?? 'mixed';
+
+  const [level, setLevel] = useState<LearningLevel>(initialLevel);
+  const [topic, setTopic] = useState<PengetahuanTopic>(initialTopic);
+  const [hasStarted, setHasStarted] = useState<boolean>(
+    () => Boolean(initialExercises) || Boolean(initialQuery?.autostart),
+  );
   const [seed, setSeed] = useState<number>(() => Date.now());
   const [exercises, setExercises] = useState<PengetahuanExercise[]>(() =>
     initialExercises ??
     generatePengetahuanRound({
-      level: loadSavedLevel(),
-      topic: 'mixed',
-      count: roundSize,
+      level: initialLevel,
+      topic: initialTopic,
+      count: effectiveRoundSize,
       seed: Date.now(),
     }),
   );
@@ -141,7 +152,7 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
       const nextExercises = generatePengetahuanRound({
         level: nextLevel,
         topic: nextTopic,
-        count: roundSize,
+        count: effectiveRoundSize,
         seed: nextSeed,
       });
       setSeed(nextSeed);
@@ -155,7 +166,7 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
       setFeedback(null);
       setHasStarted(true);
     },
-    [level, roundSize, seed, topic],
+    [effectiveRoundSize, level, seed, topic],
   );
 
   const handlePlaceStep = useCallback(
@@ -340,6 +351,22 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
     () => (isFinished ? buildDeterministicSummary(outcomes, `pengetahuan-${seed}`) : null),
     [isFinished, outcomes, seed],
   );
+
+  useEffect(() => {
+    if (!isFinished || !summary) return;
+    recordTelemetrySession({
+      summary,
+      outcomes,
+      module: 'pengetahuan',
+      level,
+      topic,
+    });
+  }, [isFinished, level, outcomes, summary, topic]);
+
+  const speechText = useMemo(
+    () => (currentExercise ? buildPengetahuanSpeechText(currentExercise) : ''),
+    [currentExercise],
+  );
   const summaryExercises = useMemo(() => toSummaryExercises(exercises), [exercises]);
   const studyBrief = useMemo(() => getPengetahuanStudyBrief(level, topic), [level, topic]);
   const levelMeta = getLevelMeta(level);
@@ -440,6 +467,8 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
           summary={summary}
           exercises={summaryExercises}
           outcomes={outcomes}
+          moduleId="pengetahuan"
+          level={level}
           onRestart={() => startNewRound(topic, level)}
           onChangeSetup={() => setHasStarted(false)}
         />
@@ -457,7 +486,7 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
             ) : null}
 
             <div className="flex w-full flex-col items-center space-y-3 text-center">
-              <div className="flex flex-wrap justify-center gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 <span className={`rounded-full px-3.5 py-1 font-display text-xs font-extrabold ${TOPIC_BADGE[currentExercise.topic].className}`}>
                   {TOPIC_BADGE[currentExercise.topic].label}
                 </span>
@@ -466,6 +495,7 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
                     {currentExercise.scenarioBadge}
                   </span>
                 ) : null}
+                <SpeakButton text={speechText} />
               </div>
               <h1 className="font-display text-xl font-extrabold leading-snug text-ink sm:text-2xl">
                 {currentExercise.promptText}
@@ -616,6 +646,21 @@ export function PengetahuanHub({ initialExercises, roundSize = 10 }: Pengetahuan
             </div>
           </div>
         </article>
+      ) : null}
+
+      {!isFinished && currentExercise?.photoUrl?.startsWith('/symbols/mulberry/') ? (
+        <p className="mt-6 text-center text-xs font-medium text-ink-muted">
+          Simbol visual AAC:{' '}
+          <a
+            href="https://mulberrysymbols.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold underline hover:text-ink"
+          >
+            Mulberry Symbols
+          </a>{' '}
+          (CC BY-SA 2.0 UK).
+        </p>
       ) : null}
 
       <TeacherSettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
