@@ -46,7 +46,7 @@ describe('NumerasiHub & PengetahuanHub UI', () => {
     expect(screen.getByRole('heading', { name: /Pilih Level Kemampuan/i })).toBeInTheDocument();
     expect(screen.getByText(/Ringkasan Singkat:/i)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('radio', { name: /SMPLB \/ SMALB/i }));
+    fireEvent.click(screen.getByRole('radio', { name: /Level 3/i }));
     fireEvent.click(screen.getByRole('button', { name: /Mulai Latihan/i }));
     expect(screen.getByText(/Soal 1\/2/i)).toBeInTheDocument();
   });

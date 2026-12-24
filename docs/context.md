@@ -1,7 +1,7 @@
 # Canonical Project Context (SLB B-C Sumber Budi)
 
-This file consolidates all verified school data, field constraints, visual direction, PKM-PM 2026 rules, and ML dataset references into one conflict-free source of truth.
-When earlier notes disagreed (for example, missing school data vs. Kemendikdasmen records, or SMP vs. SD target grades), the verified facts below take precedence.
+This file consolidates verified school data, field constraints, visual direction, PKM-PM 2026 rules, and ML dataset references into one source of truth.
+If any prose summary in `docs/` ever differs from live code or `src/data/school.json`, treat the repository code and JSON data as authoritative.
 
 ## 1. Partner School Profile (Verified Kemendikdasmen 2026/2027)
 
@@ -18,23 +18,24 @@ When earlier notes disagreed (for example, missing school data vs. Kemendikdasme
 * Teachers: 10 teachers (90% S1+, 60% certified, 40% PNS/DPK); **6 out of 10 teachers are over age 55** (only 1 is under 35).
 * Facilities: 13 classrooms, 2 computer labs (listed as *rusak sedang*, 0 school-owned PCs in Dapodik), 3 libraries, dedicated internet, 2,200 VA PLN power.
 
+Last updated: December 2026
+
 ## 2. Field Survey Constraints and Pedagogical Scope
 
 * Renovation and short shifts: The school is undergoing renovation, splitting learning into two short morning shifts (07:00-09:30 and 10:00-12:00).
 * Program schedule: Weekly Friday sessions for 3 to 4 months starting February.
-* Classroom hardware: The school owns **3 working large TVs/monitors** (1 used daily, 2 new) that can connect to a laptop or mirrored phone, though screen-based teaching has not yet been effective.
-* Primary target students: **Tunarungu (Type B) students in SDLB grades 3 and 5** who have normal IQ, can already read, and can engage with visual interactive media and sign language.
-* Out-of-scope groups for MVP: Younger students (not yet conducive for screen sessions) and Tunagrahita (Type C) students (require separate repetitive cognitive interventions).
-* Core academic pain point: Teachers report difficulty understanding deaf students' Indonesian writing because of non-standard sentence structure, omitted affixes (*imbuhan*), EYD/*kata baku* errors, and limited vocabulary, alongside SIBI/BISINDO bridging needs.
-* Non-negotiable visual rule from teachers: **All learning imagery must be concrete and realistic** (real-world photos or realistic depictions of actual objects and scenes), never abstract shapes or confusing cartoons.
+* Classroom hardware: The school owns **3 working large TVs/monitors** (1 used daily, 2 new) that can connect to a laptop or mirrored phone.
+* Primary audience (Type B - Tunarungu): Students whose primary barrier is hearing and written standard Indonesian (not motor), using BISINDO in daily communication and needing structured practice on SPOK, affixes (*imbuhan*), EYD/*kata baku*, function words (`di`, `ke`, `dari`, `karena`, `sebelum`, `sesudah`, `untuk`, `tetapi`), and functional reading.
+* Secondary inclusive support (Type C - Tunagrahita): Students with intellectual/cognitive barriers (often paired with fine motor coordination needs) supported through `Level 1` concrete recognition, functional numeracy, 4-step Task Analysis (*Urutkan Langkah*), Lexend typography, and on-demand click-to-speak Indonesian TTS to reduce reading fatigue.
+* SIBI scope: Optional fingerspelling drill for word spelling (also helpful for parents and family members), not a replacement for BISINDO; camera detection stays strictly in Bahasa Indonesia text-input questions.
+* Non-negotiable visual rule from teachers: All learning imagery must be concrete and clear, avoiding abstract shapes or confusing cartoons.
 
 ## 3. Design Taste and Asset Map
 
-* Visual aesthetic: Expressive, warm, playful editorial style inspired by `leka.studio` (`references/design-inspo/image 1.png` through `image 8.png`) and modern kids' language school UI (`references/design-inspo/image 15.png`).
-* Mascots and chrome vs. content: Use playful geometric SVG blob mascots (with expressive eyes) and vibrant brand accents (purple `#835DFF`, red `#E00700`, blue `#0092E1`, green `#00B142`, orange `#FF6A1B`, warm yellow, crisp white `#F5F5F5`) for the landing page and UI chrome, while keeping actual quiz/lesson visuals strictly concrete and realistic.
-* Tactile gamified controls: Use elevated, Duolingo / Quizizz / Wayground-style tactile buttons (crisp bottom border lip, press-down active state, large touch/click targets, clear focus rings for keyboard navigation).
-* SLB accessibility bar: Include font-size toggles (`A- A A+`), high-contrast mode, reduced-motion toggle, and a **Big-TV Classroom Mode** (enlarged 16:9 typography with zero clutter).
-* Verified school photos in `references/photos/`:
+* Typography: Self-hosted variable **Lexend** (`public/fonts/lexend-variable.ttf`, SIL OFL) selected to reduce visual crowding and cognitive load for developing readers while staying 100% offline.
+* Visual aesthetic: Expressive, warm, playful editorial style with playful geometric SVG mascots on landing/chrome and strictly concrete visuals (Mulberry AAC SVGs and parametric math SVGs) inside exercises.
+* Tactile controls: Elevated tactile buttons with crisp bottom border lip, press-down active state, large touch/click targets, and full keyboard shortcuts.
+* Verified school photos in `src/assets/photos/`:
   * `hero-group.png` (and `hero-group-alt.png`): Students and teachers gathered in front of the school (primary hero cover).
   * `students-card.png`: Four students in turquoise uniforms smiling and posing (secondary card / SVG-masked feature photo).
   * `school-entrance.png`: Front gate and official signboard showing `SLB B-C SUMBER BUDI` and phone number (location/contact section).
@@ -44,13 +45,10 @@ When earlier notes disagreed (for example, missing school data vs. Kemendikdasme
 * Eligible themes: Theme 6 (*Penguatan pendidikan, sains, dan teknologi*) and Theme 7 (*Penguatan kesetaraan gender dan perlindungan hak-hak perempuan, anak, dan penyandang disabilitas*).
 * Proposal scoring weights: Value-add for partner (25%), solution fit (20%), sustainability (20%), partner fit (15%), problem formulation (10%), schedule and budget (10%).
 * Budget and sustainability rule: Software/license leases cannot exceed 6 months, and mandatory deliverables include *Buku Pedoman Mitra* (operational SOP for independent continuation).
-* Architecture implication: The core web app must be 100% static and zero-maintenance on Cloudflare Pages with no critical database and no required paid API.
-* PIMNAS 36 benchmark: 100% of SLB-partnered PIMNAS 36 finalists came from PKM-PM (13 teams), including tunarungu vocabulary building, AI-based online games for SLB, and sign-language literacy tools.
+* Architecture implication: The core web app must be 100% static, offline-first, and zero-maintenance on Cloudflare with no critical database and no required paid API.
 
 ## 5. SIBI Camera ML Dataset Reference
 
-* SIBI vs. ASL alphabet: SIBI fingerspelling is 1:1 identical to ASL across all 26 letters (24 static handshapes A-I and K-Y; J and Z are dynamic).
-* MVP camera scope: Strictly 24 static SIBI letters (A-I, K-Y) via `@mediapipe/tasks-vision` (`HandLandmarker` WASM) plus a lightweight trained MLP classifier (~50 KB) with 1-click keyboard fallback.
-* Primary training dataset: `borisgraudt/asl-alphabet-hand-landmarks` on Kaggle (**CC0 Public Domain**, 10,508 balanced 21-point 3D MediaPipe landmarks).
-* Optional augmentation dataset: `juanjodurillo/asl-hg` on Hugging Face (**CC BY 4.0**, 36,000 participant-disjoint images across 10 subjects).
-* Required landmark preprocessing: Translate origin to wrist (`landmark[0] = (0,0,0)`), normalize all `(x, y, z)` by Euclidean distance from `landmark[0]` to `landmark[9]` (scale invariance), and augment with X-axis mirroring (`x = -x`) for left/right hand support.
+* SIBI vs. ASL alphabet: SIBI fingerspelling matches ASL across all 26 letters (24 static handshapes A-I and K-Y; J and Z are dynamic trajectories).
+* Camera scope: Strictly 24 static SIBI letters (A-I, K-Y) via self-hosted `@mediapipe/tasks-vision` (`HandLandmarker` WASM in `public/vendor/mediapipe/`) plus a lightweight trained MLP classifier (`public/models/sibi-mlp.json`) with 1-click keyboard fallback.
+* Datasets: `juanjodurillo/asl-hg` (CC BY 4.0) for training/unseen-participant validation and `borisgraudt/asl-alphabet-hand-landmarks` (CC0) for cross-dataset generalization checks.

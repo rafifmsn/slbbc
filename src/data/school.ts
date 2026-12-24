@@ -1,58 +1,93 @@
-export const SCHOOL = {
-  name: 'SLB B-C Sumber Budi',
-  officialName: 'SLB B-C SUMBER BUDI',
-  npsn: '20103058',
-  accreditation: 'Akreditasi A',
-  accreditationSk: 'SK 599/BAN-PDM/SK/2025',
-  accreditationPeriod: '19 Des 2025 - 31 Des 2030',
-  foundation: 'Yayasan Pembinaan SLB (PSLB) Sumber Budi',
-  status: 'Swasta Gratis DKI Jakarta',
-  freeSchoolProgram: 'Program Sekolah Swasta Gratis DKI Jakarta 2026/2027',
-  freeSchoolDecree: 'Kepgub DKI Jakarta No. 312 Tahun 2026',
-  freeSchoolQuota: 116,
-  address: 'Jl. Inpres III No. 15, RT 14/RW 02, Kel. Petukangan Selatan, Kec. Pesanggrahan, Jakarta Selatan, DKI Jakarta',
-  shortAddress: 'Jl. Inpres III No. 15, Petukangan Selatan, Pesanggrahan, Jakarta Selatan',
-  coordinates: { lat: -6.243, lng: 106.7488 },
-  mapsUrl: 'https://maps.app.goo.gl/Ns9T75z5hBFG6pv29',
-  phoneOffice: '(021) 7341849',
-  whatsappDisplay: '0818-0797-3565',
-  whatsappHref: 'https://wa.me/6281807973565?text=Halo%20SLB%20B-C%20Sumber%20Budi%2C%20saya%20ingin%20bertanya%20mengenai%20informasi%20sekolah%20dan%20SPMB.',
-  email: 'slbbcsumberbudi@gmail.com',
-  curriculum: 'Kurikulum SMLB Merdeka',
-  schedule: 'Pagi, 5 hari belajar (Senin - Jumat)',
-  stats: {
-    studentsTotal: 82,
-    studentsMale: 43,
-    studentsFemale: 39,
-    classesTotal: 14,
-    avgStudentsPerClass: 6,
-    teachersTotal: 10,
-    teachersS1Percent: '90%',
-    teachersCertifiedPercent: '60%',
-    classroomTvs: 3,
-    classrooms: 13,
-    libraries: 3,
-  },
-  grades: [
-    { level: 'TKLB', label: 'Taman Kanak-Kanak Luar Biasa', detail: 'Stimulasi dini komunikasi, motorik, dan kesiapan belajar' },
-    { level: 'SDLB', label: 'Sekolah Dasar Luar Biasa (Kelas 1 - 6)', detail: '64 siswa aktif, fondasi literasi visual, baca-tulis, dan SIBI' },
-    { level: 'SMPLB', label: 'Sekolah Menengah Pertama Luar Biasa (Kelas 7 - 9)', detail: '15 siswa aktif, penguatan bahasa Indonesia baku, keterampilan hidup, penerima aktif PIP' },
-    { level: 'SMALB', label: 'Sekolah Menengah Atas Luar Biasa (Kelas 10 - 11)', detail: '3 siswa aktif, kemandirian dan persiapan vokasional' },
-  ],
-  services: [
-    {
-      code: 'Tipe B',
-      title: 'Layanan Tunarungu',
-      color: 'blue',
-      summary: 'Pendampingan khusus bagi peserta didik dengan hambatan pendengaran menggunakan pendekatan visual konkret, bahasa Indonesia terstruktur (SPOK), dan dukungan isyarat SIBI.',
-      highlights: ['Rasio kelas kecil ±6 siswa per rombel', 'Media belajar visual interaktif di TV kelas', 'Fokus literasi membaca, menulis, dan kosakata baku'],
-    },
-    {
-      code: 'Tipe C',
-      title: 'Layanan Tunagrahita',
-      color: 'green',
-      summary: 'Pendampingan individual bagi peserta didik dengan hambatan intelektual dengan tempo belajar terukur, pengulangan bertahap, dan pembiasaan kemandirian sehari-hari.',
-      highlights: ['Pendekatan personal sesuai asesmen awal', 'Pembelajaran berbasis benda konkret dan praktik langsung', 'Guru berpengalaman dan bersertifikasi'],
-    },
-  ],
-} as const;
+import schoolData from './school.json';
+
+export type BrandAccentColor = 'purple' | 'blue' | 'green' | 'orange';
+
+export interface StatCardItem {
+  value: string;
+  title: string;
+  description: string;
+  color: BrandAccentColor;
+}
+
+export interface GradeItem {
+  level: string;
+  label: string;
+  detail: string;
+}
+
+export interface ServiceItem {
+  code: string;
+  title: string;
+  color: BrandAccentColor;
+  summary: string;
+  highlights: string[];
+}
+
+export interface SpmbStepItem {
+  step: string;
+  title: string;
+  color: BrandAccentColor;
+  desc: string;
+}
+
+export interface SchoolProfile {
+  name: string;
+  officialName: string;
+  npsn: string;
+  accreditation: string;
+  accreditationGrade: string;
+  accreditationIssuer: string;
+  accreditationYearRange: string;
+  accreditationSk: string;
+  accreditationPeriod: string;
+  showAccreditationBadge: boolean;
+  foundation: string;
+  status: string;
+  academicYear: string;
+  freeSchoolProgram: string;
+  freeSchoolBadgeTop: string;
+  freeSchoolBadgeBottom: string;
+  freeSchoolPill: string;
+  freeSchoolDecree: string;
+  freeSchoolQuota: number;
+  freeSchoolPortalUrl: string;
+  showFreeSchoolBadge: boolean;
+  address: string;
+  shortAddress: string;
+  postalAddress: {
+    streetAddress: string;
+    addressLocality: string;
+    addressRegion: string;
+    addressCountry: string;
+  };
+  locationHint: string;
+  coordinates: { lat: number; lng: number };
+  mapsUrl: string;
+  phoneOffice: string;
+  whatsappDisplay: string;
+  whatsappHref: string;
+  email: string;
+  curriculum: string;
+  schedule: string;
+  facilitiesSummary: string[];
+  copyrightYear: string;
+  hero: {
+    description: string;
+    primaryCta: string;
+    secondaryCta: string;
+  };
+  learningHubHighlight: {
+    badge: string;
+    title: string;
+    description: string;
+  };
+  statCards: StatCardItem[];
+  grades: GradeItem[];
+  services: ServiceItem[];
+  spmb: {
+    steps: SpmbStepItem[];
+    documents: string[];
+  };
+}
+
+export const SCHOOL: SchoolProfile = schoolData as SchoolProfile;

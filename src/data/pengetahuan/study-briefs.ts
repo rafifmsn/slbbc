@@ -7,22 +7,23 @@ export function getPengetahuanStudyBrief(level: LearningLevel, topic: Pengetahua
     if (level === 'dasar') {
       return {
         title: 'Tubuh, Pancaindra & Perawatan Diri',
-        summary: 'Kenali 5 pancaindra beserta fungsinya dan kebiasaan merawat kebersihan tubuh sehari-hari.',
-        examples: [
-          { label: 'Pancaindra', visual: 'Mata, Telinga, Hidung, Lidah, Kulit', note: 'Masing-masing punya fungsi khusus' },
-          { label: 'Cuci Tangan', visual: 'Air Mengalir + Sabun', note: 'Wajib sebelum makan dan sesudah bermain' },
-          { label: 'Gosok Gigi', visual: '2 Kali Sehari', note: 'Sesudah sarapan & sebelum tidur malam' },
-        ],
+        summary: 'Kenali fungsi 5 pancaindra serta urutan kebiasaan cuci tangan dan gosok gigi.',
+        preview: {
+          type: 'steps',
+          items: ['Basahi air', 'Pakai sabun', 'Bilas bersih', 'Keringkan'],
+        },
       };
     }
     return {
       title: 'Hidup Sehat & Perawatan Tubuh',
-      summary: 'Pelajari gizi seimbang, organ penting tubuh, pertolongan pertama luka kecil, dan cara membaca label makanan.',
-      examples: [
-        { label: 'Gizi Seimbang', visual: 'Pokok + Lauk + Sayur + Buah', note: 'Ditambah minum air putih cukup' },
-        { label: 'P3K Luka', visual: 'Bilas -> Antiseptik -> Plester', note: 'Cegah infeksi pada luka gores' },
-        { label: 'Label Kemasan', visual: 'Cek Tanggal Kedaluwarsa', note: 'Pastikan aman sebelum dimakan' },
-      ],
+      summary: 'Gizi seimbang, organ penting tubuh, P3K luka kecil, dan cek kedaluwarsa kemasan.',
+      preview: {
+        type: 'classify',
+        symbolUrl: '/symbols/mulberry/kotak-p3k.svg',
+        symbolAlt: 'Simbol kotak P3K',
+        item: 'Luka gores',
+        categories: ['Bilas air', 'Antiseptik', 'Plester'],
+      },
     };
   }
 
@@ -30,33 +31,34 @@ export function getPengetahuanStudyBrief(level: LearningLevel, topic: Pengetahua
     if (level === 'dasar') {
       return {
         title: 'Alam Dekat: Siang-Malam, Hewan & Tumbuhan',
-        summary: 'Kenali pergantian siang dan malam, bagian tumbuhan, serta cara merawat tanaman di sekitar kita.',
-        examples: [
-          { label: 'Siang & Malam', visual: 'Matahari vs Bulan-Bintang', note: 'Siang terang, malam gelap' },
-          { label: 'Tumbuhan', visual: 'Akar -> Batang -> Daun', note: 'Akar menyerap air dari tanah' },
-          { label: 'Perawatan', visual: 'Air + Sinar Matahari', note: 'Kebutuhan utama tanaman agar subur' },
-        ],
+        summary: 'Kenali benda langit, bagian tumbuhan, dan cara merawat tanaman di sekitar kita.',
+        preview: {
+          type: 'classify',
+          symbolUrl: '/symbols/mulberry/pohon.svg',
+          symbolAlt: 'Simbol pohon',
+          item: 'Tumbuhan',
+          categories: ['Akar', 'Batang', 'Daun'],
+        },
       };
     }
     if (level === 'sdlb') {
       return {
         title: 'IPAS: Wujud Benda, Musim & Energi',
-        summary: 'Pahami perbedaan benda padat, cair, gas beserta perubahannya (mencair/membeku), musim Indonesia, dan sumber energi.',
-        examples: [
-          { label: 'Mencair', visual: 'Padat -> Cair (Es -> Air)', note: 'Terjadi saat menerima panas' },
-          { label: 'Membeku', visual: 'Cair -> Padat (Air -> Es)', note: 'Terjadi saat didinginkan' },
-          { label: 'Musim RI', visual: 'Hujan & Kemarau', note: 'Indonesia beriklim tropis' },
-        ],
+        summary: 'Kelompokkan benda padat-cair-gas, pahami perubahan wujud, musim, dan sumber energi.',
+        preview: {
+          type: 'classify',
+          item: 'Air minum',
+          categories: ['Padat', 'Cair', 'Gas'],
+        },
       };
     }
     return {
       title: 'IPA Terapan: Perubahan Wujud, Energi & Ekosistem',
-      summary: 'Pelajari penguapan/pengembunan, perkembangbiakan hewan, rantai makanan, siklus air, dan energi terbarukan.',
-      examples: [
-        { label: 'Menguap/Mengembun', visual: 'Cair <-> Gas', note: 'Menjemur baju = menguap; embun gelas = mengembun' },
-        { label: 'Hewan', visual: 'Ovipar (Telur) vs Vivipar (Lahir)', note: 'Ayam bertelur; sapi & lumba-lumba melahirkan' },
-        { label: 'Energi Bersih', visual: 'Matahari, Air, Angin', note: 'Terbarukan dan ramah lingkungan' },
-      ],
+      summary: 'Penguapan-pengembunan, cara berkembang biak hewan, rantai makanan, dan siklus air.',
+      preview: {
+        type: 'steps',
+        items: ['Menguap', 'Jadi awan', 'Turun hujan', 'Ke sungai'],
+      },
     };
   }
 
@@ -65,62 +67,69 @@ export function getPengetahuanStudyBrief(level: LearningLevel, topic: Pengetahua
       title: level === 'smplb' ? 'IPS Terapan: Lingkungan & Masyarakat' : 'Keluarga, Keragaman & Kerja Sama',
       summary:
         level === 'smplb'
-          ? 'Kenali kenampakan alam vs buatan, pengaruh lingkungan terhadap pekerjaan, dan solusi masalah lingkungan sekitar.'
-          : 'Pahami peran keluarga, sikap sopan santun, keragaman suku/budaya, dan gotong royong di lingkungan.',
-      examples:
+          ? 'Bedakan kenampakan alam vs buatan, profesi masyarakat, dan solusi masalah lingkungan.'
+          : 'Kenali peran keluarga, sopan santun, toleransi keragaman, dan gotong royong.',
+      preview:
         level === 'smplb'
-          ? [
-              { label: 'Alam', visual: 'Gunung, Sungai, Pantai', note: 'Terbentuk secara alami' },
-              { label: 'Buatan', visual: 'Waduk, Pelabuhan, Jalan Tol', note: 'Dibangun oleh manusia' },
-              { label: 'Kerja Sama', visual: 'Rawat Saluran Air & SDA', note: 'Mencegah banjir dan kekeringan' },
-            ]
-          : [
-              { label: 'Sopan Santun', visual: 'Senyum & Salam', note: 'Saat bertemu guru, keluarga, dan teman' },
-              { label: 'Keragaman', visual: 'Saling Menghormati', note: 'Berbeda suku & agama tetap rukun' },
-              { label: 'Gotong Royong', visual: 'Kerja Bakti Bersama', note: 'Pekerjaan berat menjadi ringan' },
-            ],
+          ? {
+              type: 'classify',
+              item: 'Waduk / Gunung',
+              categories: ['Kenampakan Alam', 'Kenampakan Buatan'],
+            }
+          : {
+              type: 'classify',
+              symbolUrl: '/symbols/mulberry/dokter.svg',
+              symbolAlt: 'Simbol dokter',
+              item: 'Peran Sosial',
+              categories: ['Keluarga', 'Profesi', 'Gotong Royong'],
+            },
     };
   }
 
   if (topic === 'keselamatan') {
+    if (level === 'smplb') {
+      return {
+        title: 'Kemandirian, Keselamatan & Literasi Digital',
+        summary: 'Belanja mandiri sesuai anggaran, rahasia PIN/OTP, bahan kimia, dan urutan prosedur aman.',
+        preview: {
+          type: 'steps',
+          items: ['Catat daftar', 'Cek harga', 'Bayar kasir', 'Cek kembalian'],
+        },
+      };
+    }
     return {
-      title: level === 'smplb' ? 'Kemandirian, Keselamatan & Literasi Digital' : 'Keselamatan Diri & Urutkan Langkah',
-      summary:
-        level === 'smplb'
-          ? 'Latih kemandirian belanja, keamanan uang elektronik & kode OTP, penyimpanan bahan kimia, serta prosedur darurat.'
-          : 'Kenali alat pelindung diri (helm, sabuk pengaman, payung), bahaya api/listrik, dan langkah aman saat darurat.',
-      examples:
-        level === 'smplb'
-          ? [
-              { label: 'Keamanan Digital', visual: 'Rahasiakan PIN & OTP', note: 'Jangan berikan kode rahasia ke siapa pun' },
-              { label: 'Belanja Mandiri', visual: 'Cek Harga & Kedaluwarsa', note: 'Sesuaikan dengan anggaran belanja' },
-              { label: 'Urutkan Langkah', visual: 'Langkah 1 -> 2 -> 3 -> 4', note: 'Susun urutan tindakan yang aman' },
-            ]
-          : [
-              { label: 'APD Dasar', visual: 'Helm & Sabuk Pengaman', note: 'Wajib dipakai saat berkendara' },
-              { label: 'Bahaya Rumah', visual: 'Api & Listrik + Air', note: 'Keringkan tangan sebelum sentuh sakelar' },
-              { label: 'Saat Gempa', visual: 'Tenang -> Bawah Meja -> Lapangan', note: 'Lindungi kepala terlebih dahulu' },
-            ],
+      title: 'Keselamatan Diri & Urutkan Langkah',
+      summary: 'Alat pelindung diri, hewan jinak vs buas, bahaya listrik/api, dan langkah darurat.',
+      preview: {
+        type: 'classify',
+        symbolUrl: '/symbols/mulberry/kucing.svg',
+        symbolAlt: 'Simbol kucing',
+        item: 'Kucing',
+        categories: ['Hewan Jinak', 'Hewan Buas'],
+      },
     };
   }
 
   return {
     title:
       level === 'dasar'
-        ? 'Pengetahuan Umum - Dasar (Matrikulasi)'
+        ? 'Semua Topik - Level 1'
         : level === 'smplb'
-          ? 'Pengetahuan Umum - SMPLB / SMALB'
-          : 'Pengetahuan Umum - SDLB',
+          ? 'Semua Topik - Level 3'
+          : 'Semua Topik - Level 2',
     summary:
       level === 'dasar'
-        ? 'Campuran soal bergambar dan urutan langkah tentang pancaindra, alam dekat, keluarga, dan keselamatan dasar.'
+        ? 'Campuran soal bergambar, klasifikasi hewan, dan urutan langkah perawatan diri.'
         : level === 'smplb'
-          ? 'Campuran IPA/IPS terapan, klasifikasi, dan urutan langkah kemandirian (belanja, keamanan digital, siklus air).'
-          : 'Campuran IPAS sehari-hari (wujud benda, musim, keragaman), klasifikasi sampah, dan langkah aman saat bencana.',
-    examples: [
-      { label: 'Pilihan Ganda', visual: 'Baca Singkat -> Pilih 1-4', note: 'Kalimat ringkas dan jelas' },
-      { label: 'Klasifikasi', visual: 'Kelompokkan Benda/Hewan', note: 'Padat/cair/gas, jinak/buas, alam/buatan' },
-      { label: 'Urutkan Langkah', visual: 'Task Analysis 1-4', note: 'Susun urutan kegiatan sehari-hari' },
-    ],
+          ? 'Campuran IPA/IPS terapan, klasifikasi alam/buatan, dan urutan kemandirian.'
+          : 'Campuran IPAS harian, klasifikasi wujud benda & sampah, dan langkah aman darurat.',
+    preview: {
+      type: 'mix',
+      chips: [
+        { label: 'Pilihan Ganda', sample: 'Soal konkret 1-4' },
+        { label: 'Klasifikasi', sample: 'Kelompokkan benda' },
+        { label: 'Urutkan Langkah', sample: 'Langkah 1 -> 2 -> 3 -> 4' },
+      ],
+    },
   };
 }

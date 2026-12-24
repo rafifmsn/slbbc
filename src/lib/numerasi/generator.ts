@@ -304,19 +304,19 @@ function genSdlbBilangan(rng: () => number, idx: number): NumerasiExercise {
 }
 
 function genSdlbUang(rng: () => number, idx: number): NumerasiExercise {
-  const combos: number[][] = [
-    [1000, 1000, 500],
-    [2000, 2000, 1000],
-    [5000, 2000, 1000],
-    [5000, 5000],
-    [10000, 5000],
-    [10000, 2000, 2000],
-    [20000, 5000],
-    [20000, 10000],
-    [20000, 20000, 10000],
-    [10000, 10000, 5000],
-  ];
-  const denoms = combos[(idx + randInt(rng, 0, combos.length - 1)) % combos.length];
+  const pool = [500, 1000, 2000, 5000, 10000, 20000];
+  const noteCount = randInt(rng, 2, 4);
+  const denoms: number[] = [];
+  let runningTotal = 0;
+  for (let i = 0; i < noteCount; i++) {
+    const remainingBudget = 50000 - runningTotal;
+    const validNotes = pool.filter((d) => d <= remainingBudget);
+    if (!validNotes.length) break;
+    const chosen = pick(validNotes, rng);
+    denoms.push(chosen);
+    runningTotal += chosen;
+  }
+  denoms.sort((a, b) => b - a);
   const total = denoms.reduce((a, b) => a + b, 0);
   return {
     id: `num:sdlb:uang:${denoms.join('-')}:${idx}`,

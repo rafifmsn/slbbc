@@ -27,12 +27,12 @@ import { SCHOOL } from '../../data/school';
             </div>
           </div>
           <p class="max-w-md text-sm leading-relaxed text-white/90">
-            Sekolah Luar Biasa swasta terakreditasi A dan penerima resmi {SCHOOL.freeSchoolProgram} bagi peserta didik Tunarungu (Tipe B) dan Tunagrahita (Tipe C).
+            Sekolah Luar Biasa swasta berstatus {SCHOOL.accreditation} dan penerima resmi {SCHOOL.freeSchoolProgram} bagi peserta didik Tunarungu (Tipe B) dan Tunagrahita (Tipe C).
           </p>
           <div class="flex flex-wrap gap-2 pt-1">
             <span class="rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold">NPSN {SCHOOL.npsn}</span>
             <span class="rounded-full bg-brand-yellow px-3.5 py-1 text-xs font-extrabold text-ink">{SCHOOL.accreditation}</span>
-            <span class="rounded-full bg-brand-green px-3.5 py-1 text-xs font-extrabold text-white">Gratis DKI 2026/2027</span>
+            <span class="rounded-full bg-brand-green px-3.5 py-1 text-xs font-extrabold text-white">{SCHOOL.freeSchoolPill}</span>
           </div>
         </div>
 
@@ -69,7 +69,7 @@ import { SCHOOL } from '../../data/school';
       </div>
 
       <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-6 text-xs font-semibold text-white/80">
-        <p>&copy; 2026 {SCHOOL.name}.</p>
+        <p>&copy; {SCHOOL.copyrightYear} {SCHOOL.name}.</p>
         <p>{SCHOOL.curriculum} · {SCHOOL.schedule}</p>
       </div>
     </div>

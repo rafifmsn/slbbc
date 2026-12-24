@@ -32,7 +32,7 @@ export interface SpokTemplate {
 
 export interface EydPair {
   id: string;
-  skillTag: 'kata_baku' | 'imbuhan';
+  skillTag: 'kata_baku' | 'imbuhan' | 'kata_fungsi';
   baku: string;
   nonStandard: string[];
   photoUrl?: string;

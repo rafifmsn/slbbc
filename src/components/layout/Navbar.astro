@@ -1,4 +1,6 @@
 ---
+import { SCHOOL } from '../../data/school';
+
 interface Props {
   currentPath?: string;
 }
@@ -15,13 +17,13 @@ const navLinks = [
 <header class="sticky top-0 z-30 border-b border-ink/10 bg-cream/95 backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="/" class="flex items-center gap-3 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink">
-      <img src="/svg/logo-sumber-budi.svg" alt="Logo SLB B-C Sumber Budi" width="44" height="44" class="h-11 w-11 shrink-0" />
+      <img src="/svg/logo-sumber-budi.svg" alt={`Logo ${SCHOOL.name}`} width="44" height="44" class="h-11 w-11 shrink-0" />
       <div class="hidden leading-tight sm:block">
         <span class="block font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
-          SLB B-C Sumber Budi
+          {SCHOOL.name}
         </span>
         <span class="tv-hide block text-xs font-semibold text-ink-muted">
-          Akreditasi A · NPSN 20103058
+          {SCHOOL.accreditation} · NPSN {SCHOOL.npsn}
         </span>
       </div>
     </a>

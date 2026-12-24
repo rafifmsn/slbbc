@@ -88,7 +88,7 @@ export function TeacherSettingsModal({ open, onClose }: TeacherSettingsModalProp
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="teacher-settings-title" className="font-display text-2xl font-extrabold text-ink">
-              Pengaturan Guru (Opsional AI)
+              Pengaturan Guru
             </h2>
             <p className="mt-1 text-sm text-ink-muted">
               Kunci API OpenRouter disimpan khusus di IndexedDB perangkat ini dan hanya digunakan untuk ringkasan anonim di akhir sesi.

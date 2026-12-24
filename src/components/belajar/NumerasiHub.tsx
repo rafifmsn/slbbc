@@ -3,10 +3,14 @@ import { TactileButton } from '../ui/TactileButton';
 import { ModuleEntryGate } from './ModuleEntryGate';
 import { NumerasiVisualCard } from './NumerasiVisualCard';
 import { SessionSummaryCard } from './SessionSummaryCard';
+import { SpeakButton } from './SpeakButton';
 import { TeacherSettingsModal } from './TeacherSettingsModal';
 import { generateNumerasiRound } from '../../lib/numerasi/generator';
 import { getNumerasiStudyBrief } from '../../data/numerasi/study-briefs';
 import { getLevelMeta, loadSavedLevel, saveLevel, type LearningLevel } from '../../lib/belajar/levels';
+import { readNumerasiQuery } from '../../lib/belajar/urlParams';
+import { buildNumerasiSpeechText } from '../../lib/belajar/tts';
+import { recordTelemetrySession } from '../../lib/belajar/telemetry';
 import { buildDeterministicSummary } from '../../lib/literacy/summary';
 import type { AnswerOutcome, ExerciseItem } from '../../lib/literacy/types';
 import type { NumerasiExercise, NumerasiTopic, NumerasiTopicKind } from '../../lib/numerasi/types';
@@ -52,16 +56,23 @@ function toSummaryExercises(items: NumerasiExercise[]): ExerciseItem[] {
 }
 
 export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubProps) {
-  const [level, setLevel] = useState<LearningLevel>(() => loadSavedLevel());
-  const [topic, setTopic] = useState<NumerasiTopic>('mixed');
-  const [hasStarted, setHasStarted] = useState<boolean>(() => Boolean(initialExercises));
+  const initialQuery = useMemo(() => (initialExercises ? null : readNumerasiQuery()), [initialExercises]);
+  const effectiveRoundSize = initialQuery?.count ?? roundSize;
+  const initialLevel: LearningLevel = initialQuery?.level ?? loadSavedLevel();
+  const initialTopic: NumerasiTopic = initialQuery?.topic ?? 'mixed';
+
+  const [level, setLevel] = useState<LearningLevel>(initialLevel);
+  const [topic, setTopic] = useState<NumerasiTopic>(initialTopic);
+  const [hasStarted, setHasStarted] = useState<boolean>(
+    () => Boolean(initialExercises) || Boolean(initialQuery?.autostart),
+  );
   const [seed, setSeed] = useState<number>(() => Date.now());
   const [exercises, setExercises] = useState<NumerasiExercise[]>(() =>
     initialExercises ??
     generateNumerasiRound({
-      level: loadSavedLevel(),
-      topic: 'mixed',
-      count: roundSize,
+      level: initialLevel,
+      topic: initialTopic,
+      count: effectiveRoundSize,
       seed: Date.now(),
     }),
   );
@@ -135,7 +146,7 @@ export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubPro
       const nextExercises = generateNumerasiRound({
         level: nextLevel,
         topic: nextTopic,
-        count: roundSize,
+        count: effectiveRoundSize,
         seed: nextSeed,
       });
       setSeed(nextSeed);
@@ -149,7 +160,7 @@ export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubPro
       setFeedback(null);
       setHasStarted(true);
     },
-    [level, roundSize, seed, topic],
+    [effectiveRoundSize, level, seed, topic],
   );
 
   const handleHint = useCallback(() => {
@@ -274,6 +285,22 @@ export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubPro
     () => (isFinished ? buildDeterministicSummary(outcomes, `numerasi-${seed}`) : null),
     [isFinished, outcomes, seed],
   );
+
+  useEffect(() => {
+    if (!isFinished || !summary) return;
+    recordTelemetrySession({
+      summary,
+      outcomes,
+      module: 'numerasi',
+      level,
+      topic,
+    });
+  }, [isFinished, level, outcomes, summary, topic]);
+
+  const speechText = useMemo(
+    () => (currentExercise ? buildNumerasiSpeechText(currentExercise) : ''),
+    [currentExercise],
+  );
   const summaryExercises = useMemo(() => toSummaryExercises(exercises), [exercises]);
   const studyBrief = useMemo(() => getNumerasiStudyBrief(level, topic), [level, topic]);
   const levelMeta = getLevelMeta(level);
@@ -374,6 +401,8 @@ export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubPro
           summary={summary}
           exercises={summaryExercises}
           outcomes={outcomes}
+          moduleId="numerasi"
+          level={level}
           onRestart={() => startNewRound(topic, level)}
           onChangeSetup={() => setHasStarted(false)}
         />
@@ -383,9 +412,12 @@ export function NumerasiHub({ initialExercises, roundSize = 10 }: NumerasiHubPro
             {currentExercise.visual ? <NumerasiVisualCard visual={currentExercise.visual} /> : null}
 
             <div className="flex w-full flex-col items-center space-y-3 text-center">
-              <span className={`rounded-full px-3.5 py-1 font-display text-xs font-extrabold ${TOPIC_BADGE[currentExercise.topic].className}`}>
-                {TOPIC_BADGE[currentExercise.topic].label}
-              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <span className={`rounded-full px-3.5 py-1 font-display text-xs font-extrabold ${TOPIC_BADGE[currentExercise.topic].className}`}>
+                  {TOPIC_BADGE[currentExercise.topic].label}
+                </span>
+                <SpeakButton text={speechText} />
+              </div>
               <h1 className="font-display text-xl font-extrabold leading-snug text-ink sm:text-2xl">
                 {currentExercise.promptText}
               </h1>
